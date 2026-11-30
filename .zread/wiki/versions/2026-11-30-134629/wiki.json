@@ -1,0 +1,173 @@
+{
+  "id": "2026-11-30-134629",
+  "generated_at": "2026-11-30T10:46:29.012537Z",
+  "language": "en",
+  "pages": [
+    {
+      "slug": "1-overview",
+      "title": "Overview",
+      "file": "1-overview.md",
+      "section": "Get Started",
+      "level": "Beginner"
+    },
+    {
+      "slug": "2-quick-start",
+      "title": "Quick Start",
+      "file": "2-quick-start.md",
+      "section": "Get Started",
+      "level": "Beginner"
+    },
+    {
+      "slug": "3-syntax-highlighting-and-language-support",
+      "title": "Syntax Highlighting \u0026 Language Support",
+      "file": "3-syntax-highlighting-and-language-support.md",
+      "section": "Get Started",
+      "group": "Core Editing \u0026 Navigation Features",
+      "level": "Beginner"
+    },
+    {
+      "slug": "4-keyboard-shortcuts-and-code-modifiers",
+      "title": "Keyboard Shortcuts \u0026 Code Modifiers",
+      "file": "4-keyboard-shortcuts-and-code-modifiers.md",
+      "section": "Get Started",
+      "group": "Core Editing \u0026 Navigation Features",
+      "level": "Beginner"
+    },
+    {
+      "slug": "5-find-and-search-navigation",
+      "title": "Find \u0026 Search Navigation",
+      "file": "5-find-and-search-navigation.md",
+      "section": "Get Started",
+      "group": "Core Editing \u0026 Navigation Features",
+      "level": "Beginner"
+    },
+    {
+      "slug": "6-context-menus-and-tap-callbacks",
+      "title": "Context Menus \u0026 Tap Callbacks",
+      "file": "6-context-menus-and-tap-callbacks.md",
+      "section": "Get Started",
+      "group": "Core Editing \u0026 Navigation Features",
+      "level": "Beginner"
+    },
+    {
+      "slug": "7-applying-and-customizing-themes",
+      "title": "Applying \u0026 Customizing Themes",
+      "file": "7-applying-and-customizing-themes.md",
+      "section": "Get Started",
+      "group": "Themes, Gutter \u0026 Styling",
+      "level": "Beginner"
+    },
+    {
+      "slug": "8-configuring-the-gutter-and-line-numbers",
+      "title": "Configuring the Gutter \u0026 Line Numbers",
+      "file": "8-configuring-the-gutter-and-line-numbers.md",
+      "section": "Get Started",
+      "group": "Themes, Gutter \u0026 Styling",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "9-dual-renderer-architecture-re_editor-vs-textfield",
+      "title": "Dual-Renderer Architecture: re_editor vs. TextField",
+      "file": "9-dual-renderer-architecture-re_editor-vs-textfield.md",
+      "section": "Deep Dive",
+      "group": "Architecture \u0026 Rendering Pipeline",
+      "level": "Advanced"
+    },
+    {
+      "slug": "10-document-state-and-offset-mapping",
+      "title": "Document State \u0026 Offset Mapping",
+      "file": "10-document-state-and-offset-mapping.md",
+      "section": "Deep Dive",
+      "group": "Architecture \u0026 Rendering Pipeline",
+      "level": "Advanced"
+    },
+    {
+      "slug": "11-span-building-and-render-caching",
+      "title": "Span Building \u0026 Render Caching",
+      "file": "11-span-building-and-render-caching.md",
+      "section": "Deep Dive",
+      "group": "Architecture \u0026 Rendering Pipeline",
+      "level": "Advanced"
+    },
+    {
+      "slug": "12-code-folding-and-foldable-block-parsers",
+      "title": "Code Folding \u0026 Foldable Block Parsers",
+      "file": "12-code-folding-and-foldable-block-parsers.md",
+      "section": "Deep Dive",
+      "group": "Folding, Named Sections \u0026 Hidden Ranges",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "13-fold-state-preservation-and-programmatic-folding",
+      "title": "Fold State Preservation \u0026 Programmatic Folding",
+      "file": "13-fold-state-preservation-and-programmatic-folding.md",
+      "section": "Deep Dive",
+      "group": "Folding, Named Sections \u0026 Hidden Ranges",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "14-named-sections-read-only-regions-and-hidden-ranges",
+      "title": "Named Sections, Read-Only Regions \u0026 Hidden Ranges",
+      "file": "14-named-sections-read-only-regions-and-hidden-ranges.md",
+      "section": "Deep Dive",
+      "group": "Folding, Named Sections \u0026 Hidden Ranges",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "15-autocompletion-engine-and-custom-triggers",
+      "title": "Autocompletion Engine \u0026 Custom Triggers",
+      "file": "15-autocompletion-engine-and-custom-triggers.md",
+      "section": "Deep Dive",
+      "group": "Autocompletion, Analysis \u0026 Search Internals",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "16-pluggable-code-analysis-and-gutter-diagnostics",
+      "title": "Pluggable Code Analysis \u0026 Gutter Diagnostics",
+      "file": "16-pluggable-code-analysis-and-gutter-diagnostics.md",
+      "section": "Deep Dive",
+      "group": "Autocompletion, Analysis \u0026 Search Internals",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "17-search-architecture-and-strategies",
+      "title": "Search Architecture \u0026 Strategies",
+      "file": "17-search-architecture-and-strategies.md",
+      "section": "Deep Dive",
+      "group": "Autocompletion, Analysis \u0026 Search Internals",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "18-undo-redo-history-and-text-editing-lifecycle",
+      "title": "Undo/Redo History \u0026 Text Editing Lifecycle",
+      "file": "18-undo-redo-history-and-text-editing-lifecycle.md",
+      "section": "Deep Dive",
+      "group": "History, Actions \u0026 Platform Integration",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "19-web-compatibility-and-js-workarounds",
+      "title": "Web Compatibility \u0026 JS Workarounds",
+      "file": "19-web-compatibility-and-js-workarounds.md",
+      "section": "Deep Dive",
+      "group": "History, Actions \u0026 Platform Integration",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "20-local-ci-100-coverage-gate-and-spec-driven-workflow",
+      "title": "Local CI, 100% Coverage Gate \u0026 Spec-Driven Workflow",
+      "file": "20-local-ci-100-coverage-gate-and-spec-driven-workflow.md",
+      "section": "Deep Dive",
+      "group": "Development, Testing \u0026 Contribution Workflow",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "21-migration-guides-and-upstream-divergence",
+      "title": "Migration Guides \u0026 Upstream Divergence",
+      "file": "21-migration-guides-and-upstream-divergence.md",
+      "section": "Deep Dive",
+      "group": "Development, Testing \u0026 Contribution Workflow",
+      "level": "Beginner"
+    }
+  ]
+}
