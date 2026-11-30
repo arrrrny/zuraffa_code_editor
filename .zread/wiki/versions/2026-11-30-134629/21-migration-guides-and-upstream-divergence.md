@@ -118,7 +118,7 @@ In `lib/src/code_field/code_field_renderer.dart`, `CodeFieldRenderer` is a two-v
 
 Whenever the effective renderer changes, `CodeField` calls `controller.setHighlightEnabledSilently(useTextField)`. This method updates `CodeController._highlightEnabled` without calling `notifyListeners()`, preventing `setState() or markNeedsBuild() called during build` errors while ensuring the `TextField` renderer receives highlighted spans and the `re_editor` renderer avoids the $O(n^2)$ `package:highlight` parse.
 
-Sources: [lib/src/code_field/code_field_renderer.dart](lib/src/code_field/code_field_renderer.dart#L1-L16), [lib/src/code_field/code_field.dart](lib/src/code_field/code_field.dart#L422-L456), [lib/src/code_field/code_controller.dart](lib/src/code_field/code_controller.dart#L86-L127)
+Sources: [lib/src/code_field/code_field_renderer.dart](lib/src/code_field/code_field_renderer.dart#L1-L15), [lib/src/code_field/code_field.dart](lib/src/code_field/code_field.dart#L422-L456), [lib/src/code_field/code_controller.dart](lib/src/code_field/code_controller.dart#L86-L127)
 
 ### Distinguishing Visible Text (`text`) from Full Source (`fullText`)
 

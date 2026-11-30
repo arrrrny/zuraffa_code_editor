@@ -88,11 +88,11 @@ Sources: [README.md](README.md#L67-L105), [main.dart](example/lib/01.minimal/mai
 
 The RTL fallback is automatic: a field whose resolved text direction is right to left is drawn with the text field renderer because `re_editor` 0.10.0 hardcodes `TextDirection.ltr`. You do not configure this.
 
-Sources: [code_field_renderer.dart](lib/src/code_field/code_field_renderer.dart#L1-L16), [README.md](README.md#L130-L161), [code_field.dart](lib/src/code_field/code_field.dart#L175-L188)
+Sources: [code_field_renderer.dart](lib/src/code_field/code_field_renderer.dart#L1-L15), [README.md](README.md#L130-L161), [code_field.dart](lib/src/code_field/code_field.dart#L175-L188)
 
 ## Repository Layout
 
-The package is a single library with a flat feature-module structure under `lib/src` — 138 Dart files, roughly 11,000 lines. The public surface is the barrel file `lib/zuraffa_code_editor.dart`, which re-exports selected files only; anything not exported there is internal and may change.
+The package is a single library with a flat feature-module structure under `lib/src` — 138 Dart files, 14,467 physical lines (12,438 non-blank; a code-only count that strips comments is lower, around 9.8k). The public surface is the barrel file `lib/zuraffa_code_editor.dart`, which re-exports selected files only; anything not exported there is internal and may change.
 
 ```
 lib/
@@ -105,6 +105,8 @@ lib/
     ├── folding/                 # foldable blocks and parsers
     ├── hidden_ranges/           # hidden lines, numbering breakpoints
     ├── named_sections/          # named + read-only regions
+    ├── single_line_comments/    # single-line comment parsing
+    ├── service_comment_filter/  # ServiceCommentFilter — read-only/named-section comments
     ├── gutter/ · line_numbers/  # gutter column and its style
     ├── analyzer/                # AbstractAnalyzer + shipped analyzers
     ├── autocomplete/            # completer and custom triggers
@@ -113,9 +115,11 @@ lib/
     ├── code_modifiers/          # indent, outdent, tab, bracket insertion
     └── wip/ · util/ · sizes.dart
 example/lib/                     # 01.minimal → 04.performance, runnable
-test/src/                        # mirrors lib/src one-to-one
+test/src/                        # mirrors lib/src loosely — see note below
 specs/ · .specify/               # spec-driven workflow artifacts
 ```
+
+The `test/src/` tree is not a one-to-one mirror of `lib/src`: both hold 18 directories, but `test/src/gutter/` covers both `lib/src/gutter/` and `lib/src/line_numbers/`, `lib/src/service_comment_filter/` is exercised through `test/src/code_field/` and `test/src/folding/`, and `test/src/common/` (test fixtures) plus `test/src/single_line_comment/` (a subset of `lib/src/single_line_comments/`) have no same-named sibling.
 
 Sources: [zuraffa_code_editor.dart](lib/zuraffa_code_editor.dart#L1-L46), [code.dart](lib/src/code/code.dart#L33-L33), [code_history_controller.dart](lib/src/history/code_history_controller.dart#L28-L28)
 

@@ -126,7 +126,7 @@ Run any rung by naming its file as the target:
 flutter run -t example/lib/02.code_field/main.dart
 ```
 
-Two things the third example demonstrates are worth copying into your own app early. Language selection is a map from display name to a `highlight` `Mode`, and the map deliberately maps both `html` and `xml` onto the single `xml` mode because `highlight` defines no `html` mode of its own. Theme selection is a name-to-`ThemeMap` map, and the app reads `themes[_theme]?['root']?.backgroundColor` to tint the surrounding `Scaffold` so the chrome matches the editor.
+Two things the third example demonstrates are worth copying into your own app early. Language selection is a map from display name to a `highlight` `Mode`, and the map deliberately maps both `html` and `xml` onto the single `xml` mode because `highlight` defines no `html` mode of its own. Theme selection is a plain `const` map of theme name to a `Map<String, TextStyle>` — `const themes = { 'a11y-dark': a11yDarkTheme, … }` in `example/lib/common/themes.dart` — and the app imports it as `import '../common/themes.dart';`, then reads `themes[_theme]?['root']?.backgroundColor` to tint the surrounding `Scaffold` so the chrome matches the editor.
 
 Sources: [example/README.md](example/README.md#L1-L34), [example/pubspec.yaml](example/pubspec.yaml#L10-L15), [constants.dart](example/lib/03.change_language_theme/constants.dart#L11-L27), [themes.dart](example/lib/common/themes.dart#L92-L183), [home_screen.dart](example/lib/03.change_language_theme/home_screen.dart#L43-L47)
 

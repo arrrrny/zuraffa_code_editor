@@ -135,10 +135,11 @@ Sources: [create-new-feature.sh](.specify/scripts/bash/create-new-feature.sh#L20
 
 ### Extension Hooks: Deterministic Glue Between Stages
 
-The `.specify/extensions.yml` file wires **hooks** that fire before and after each stage, so the workflow is deterministic rather than relying on the agent to remember steps. Installed extensions are `bug`, `chore`, `gh-triage`, `git`, `gym`, and `tdd`. Two hooks are **mandatory** (`optional: false`) and shape the implementation stage: `speckit.tdd.run` (before implement) drives the behavioural tasks through the red-green-refactor loop first, and `speckit.gym.gate` (also before implement, but optional) can block implementation until an operator clears a GYM gate. After `tasks`, `speckit.tdd.plan` derives `tdd/test-list.md`; after `implement`, `speckit.tdd.verify` audits TDD discipline. Git auto-commit hooks (`speckit.git.commit`) bracket nearly every stage to keep the working tree clean between steps.
+The `.specify/extensions.yml` file wires **hooks** that fire before and after each stage, so the workflow is deterministic rather than relying on the agent to remember steps. Installed extensions are `bug`, `chore`, `gh-triage`, `git`, `gym`, and `tdd`. Three hooks are **mandatory** (`optional: false`): `speckit.git.initialize` (before constitution) initialises the repository, `speckit.git.feature` (before specify) creates the feature branch, and `speckit.tdd.run` (before implement) drives the behavioural tasks through the red-green-refactor loop first. The optional `speckit.gym.gate` (also before implement, but `optional: true`) can block implementation until an operator clears a GYM gate. After `tasks`, `speckit.tdd.plan` derives `tdd/test-list.md`; after `implement`, `speckit.tdd.verify` audits TDD discipline. Git auto-commit hooks (`speckit.git.commit`) bracket nearly every stage to keep the working tree clean between steps.
 
 | Hook point | Command | Optional | Purpose |
 |---|---|---|---|
+| before_constitution | `speckit.git.initialize` | no | Initialise the Git repository. |
 | before_specify | `speckit.git.feature` | no | Create the feature branch first. |
 | before_implement | `speckit.tdd.run` | no | Drive behaviours red→green before implementing. |
 | before_implement | `speckit.gym.gate` | yes | Block until the GYM gate is cleared. |
