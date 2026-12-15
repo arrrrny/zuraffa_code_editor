@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  mutation-scope.xml: the 100% mutation gate sweep config for
+  zuraffa_code_editor (the fleet pattern shared with zuraffa, zuraffa_core
+  and zorphy).
+
+  Scope starts at the analyzer HTTP boundary: `DartPadAnalyzer` is pure
+  request/response logic with its own 1:1 suite under `test/src/analyzer/`,
+  so every mutant there is meant to be killed by that suite. Each further
+  axis adds its sources here in the same change that lands its tests; a
+  source this manifest does not list is never swept.
+
+  Run from the repo root:
+
+    dart run zuraffa_mutation_gate:zmutation_gate --run mutation-scope.xml
+
+  or grade a report an earlier sweep wrote:
+
+    dart run zuraffa_mutation_gate:zmutation_gate \
+      --report mutation-out/mutation-test.xunit.xml
+-->
+<mutations version="1.2">
+  <files>
+    <file>lib/src/analyzer/dartpad_analyzer.dart</file>
+  </files>
+  <commands>
+    <!-- `--concurrency=2` keeps one suite's share of the shared host small
+         (forklift#176); the timeout bounds one mutant's run. -->
+    <command group="test" expected-return="0" timeout="300">flutter test --concurrency=2 test/src/analyzer/dartpad_analyzer_test.dart</command>
+  </commands>
+  <!-- failure="100": the tool itself fails the run below a 100% kill rate. -->
+  <threshold failure="100">
+    <rating over="99" name="A"/>
+  </threshold>
+</mutations>

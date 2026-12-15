@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:highlight/highlight_core.dart';
 
 import '../../src/highlight/result.dart';
@@ -174,7 +174,7 @@ class Code {
     required this.foldedBlocks,
     required this.hiddenLineRanges,
     required this.hiddenRanges,
-    required HiddenRangesBuilder hiddenRangesBuilder,
+    required this._hiddenRangesBuilder,
     required this.highlighted,
     this.invalidBlocks = const [],
     required this.lines,
@@ -182,7 +182,7 @@ class Code {
     required this.visibleHighlighted,
     required this.visibleText,
     required this.visibleSectionNames,
-  }) : _hiddenRangesBuilder = hiddenRangesBuilder;
+  });
 
   static const empty = Code._(
     text: '',

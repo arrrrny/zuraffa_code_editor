@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:meta/meta.dart';
 
@@ -149,7 +149,7 @@ class CodeSearchController extends ChangeNotifier {
   Future<void> _onEnterKeyPressed() async {
     _codeFieldFocusNode?.requestFocus();
     navigationController.moveNext();
-    await Future.delayed(Duration.zero);
+    await Future<void>.delayed(Duration.zero);
     if (_disposed) {
       return;
     }

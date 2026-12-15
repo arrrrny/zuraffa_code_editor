@@ -29,8 +29,6 @@ DEFAULT_LCOV = os.path.join(REPO_ROOT, "coverage", "lcov.info")
 # Files that cannot be covered on the test platform this gate runs on.
 # Each entry needs a reason — keep this list short and honest.
 EXEMPT_FILES = {
-    # Reaches the DartPad service over HTTP; there is no network in CI.
-    "lib/src/analyzer/dartpad_analyzer.dart",
     # The eight entries below are unreachable from the package's public API:
     # they are not exported by `zuraffa_code_editor.dart` and no file under
     # `lib/` imports them. They only show up in `coverage/lcov.info` because
@@ -39,8 +37,8 @@ EXEMPT_FILES = {
     # into `code_field.dart` / `code_controller.dart` and stay inside the
     # gate — close their gaps with tests, not exemptions.
     "lib/src/code/text_span.dart",
-    "lib/src/wip/TooltipTextSpan.dart",
-    "lib/src/wip/getErrorsMap.dart",
+    "lib/src/wip/tooltip_text_span.dart",
+    "lib/src/wip/get_errors_map.dart",
     "lib/src/wip/language_syntax/brackets_counting.dart",
     "lib/src/wip/language_syntax/golang_syntax.dart",
     "lib/src/wip/language_syntax/java_dart_syntax.dart",

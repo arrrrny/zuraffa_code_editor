@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zuraffa_code_editor/src/code_field/line_background.dart';
 import 'package:zuraffa_code_editor/src/search/match.dart';
 import 'package:zuraffa_code_editor/src/search/result.dart';

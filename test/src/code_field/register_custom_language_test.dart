@@ -1,6 +1,6 @@
 // ignore_for_file: discarded_futures
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:highlight/highlight.dart' as hl;
 import 'package:highlight/languages/java.dart';
@@ -95,7 +95,9 @@ Iterable<String> _styledSpansOf(InlineSpan span) sync* {
     if (span.text != null && span.text!.isNotEmpty) {
       yield span.text!;
     }
-    for (final child in span.children?.cast<InlineSpan?>() ?? const []) {
+    final children =
+        span.children?.cast<InlineSpan?>() ?? const <InlineSpan?>[];
+    for (final child in children) {
       if (child != null) {
         yield* _styledSpansOf(child);
       }

@@ -3,7 +3,7 @@
 // ignore_for_file: prefer_final_locals
 
 import 'package:zuraffa_code_editor/src/code_field/code_controller.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {

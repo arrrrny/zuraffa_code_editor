@@ -3,6 +3,7 @@
 import 'package:zuraffa_code_editor/src/code/code_lines_builder.dart';
 import 'package:zuraffa_code_editor/src/folding/foldable_block.dart';
 import 'package:zuraffa_code_editor/src/folding/foldable_block_type.dart';
+import 'package:zuraffa_code_editor/src/folding/invalid_foldable_block.dart';
 import 'package:zuraffa_code_editor/src/folding/parsers/python.dart';
 import 'package:zuraffa_code_editor/src/named_sections/parsers/brackets_start_end.dart';
 import 'package:zuraffa_code_editor/src/service_comment_filter/service_comment_filter.dart';
@@ -308,7 +309,7 @@ if (isFlutterCodeEditor
         );
         expect(
           pythonParser.invalidBlocks,
-          [],
+          <InvalidFoldableBlock>[],
           reason: '${example.name}, invalid blocks, isBreaking: $isBreaking',
         );
       }

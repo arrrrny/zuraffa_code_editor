@@ -1,7 +1,7 @@
 import 'package:zuraffa_code_editor/src/search/settings.dart';
 import 'package:zuraffa_code_editor/src/search/settings_controller.dart';
 import 'package:zuraffa_code_editor/src/search/widget/search_settings_widget.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Index 0 toggles case sensitivity, index 1 toggles the regular-expression

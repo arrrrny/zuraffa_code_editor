@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:highlight/languages/java.dart';
 import 'package:zuraffa_code_editor/src/gutter/fold_toggle.dart';
 import 'package:zuraffa_code_editor/src/gutter/gutter.dart';

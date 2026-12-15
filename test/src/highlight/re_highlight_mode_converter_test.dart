@@ -30,7 +30,10 @@ void main() {
 
       expect(converted.contains, isNotNull);
       expect(converted.contains, isNotEmpty);
-      expect(converted.contains!.every((mode) => mode is re.Mode), isTrue);
+      expect(
+        converted.contains!.every((Object? mode) => mode is re.Mode),
+        isTrue,
+      );
     });
 
     test('converts the refs a mode carries', () {
