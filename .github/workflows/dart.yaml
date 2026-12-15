@@ -29,16 +29,16 @@ jobs:
     timeout-minutes: 30
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
 
       - name: Cache Flutter dependencies
-        uses: actions/cache@v3
+        uses: actions/cache@6f8efc29b200d32929f49075959781ed54ec270c # v3
         with:
           path: /opt/hostedtoolcache/flutter
           key: ${{ runner.OS }}-flutter-install-cache-${{ env.flutter_version }}
           restore-keys: ${{ runner.OS }}-flutter-install-cache
 
-      - uses: subosito/flutter-action@v2
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2
         with:
           flutter-version: ${{ env.flutter_version }}
 
@@ -53,6 +53,9 @@ jobs:
 
       - name: Analyze
         run: dart analyze --fatal-infos
+
+      - name: API golden
+        run: bash scripts/check_api.sh
 
       - name: Format
         run: dart format --output=none --set-exit-if-changed .
@@ -121,7 +124,7 @@ jobs:
       # failing run can be read for which lines, not just how many.
       - name: Upload coverage report
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: coverage-lcov-${{ github.run_id }}
           path: coverage/lcov.info
@@ -129,6 +132,30 @@ jobs:
           retention-days: 7
 
       - name: Codecov
-        uses: codecov/codecov-action@v3
+        uses: codecov/codecov-action@ab904c41d6ece82784817410c45d8b8c02684457 # v3
         with:
           file: coverage/lcov.info
+
+  # The 100% mutation gate over `mutation-scope.xml`. Its own job: the sweep
+  # runs the test command once per mutant, so it must not sit in the coverage
+  # job's 30-minute budget.
+  mutation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2
+        with:
+          flutter-version: ${{ env.flutter_version }}
+
+      - name: Install Dependencies
+        run: flutter pub get
+
+      - name: Mutation gate
+        run: >-
+          dart run zuraffa_mutation_gate:zmutation_gate
+          --run mutation-scope.xml
+          --weights mutation-weights.txt
+          --require-cover

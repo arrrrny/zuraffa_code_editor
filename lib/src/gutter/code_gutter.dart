@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:re_editor/re_editor.dart';
 
@@ -74,15 +74,11 @@ class CodeGutter extends LeafRenderObjectWidget {
 /// The render object of a [CodeGutter].
 class CodeGutterRenderObject extends RenderBox {
   CodeGutterRenderObject({
-    required CodeController codeController,
-    required CodeIndicatorValueNotifier notifier,
-    required GutterStyle style,
-    required TextStyle codeTextStyle,
-  }) : _codeController = codeController,
-       _notifier = notifier,
-       _style = style,
-       _codeTextStyle = codeTextStyle,
-       _numberPainter = TextPainter(textDirection: TextDirection.ltr),
+    required this._codeController,
+    required this._notifier,
+    required this._style,
+    required this._codeTextStyle,
+  }) : _numberPainter = TextPainter(textDirection: TextDirection.ltr),
        _iconPainter = TextPainter(textDirection: TextDirection.ltr) {
     _notifier.addListener(markNeedsPaint);
     _codeController.addListener(_onControllerChanged);

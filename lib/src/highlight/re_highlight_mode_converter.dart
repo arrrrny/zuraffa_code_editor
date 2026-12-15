@@ -134,7 +134,7 @@ class ReHighlightModeConverter {
 
     if (keywords is Map) {
       final converted = <String, dynamic>{};
-      keywords.forEach((key, value) {
+      keywords.cast<String, dynamic>().forEach((key, value) {
         if (key == r'$pattern') {
           // The keyword pattern is a regular expression, not a word list.
           converted[key] = value;

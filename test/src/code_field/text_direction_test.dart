@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zuraffa_code_editor/src/gutter/gutter.dart';
 import 'package:zuraffa_code_editor/src/wip/autocomplete/popup.dart';
 import 'package:zuraffa_code_editor/zuraffa_code_editor.dart';

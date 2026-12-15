@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Page Up / Page Down, so the editor scrolls like any other text field.
 ///

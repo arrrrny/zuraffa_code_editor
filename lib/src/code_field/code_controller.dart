@@ -3,7 +3,7 @@
 import 'dart:async';
 
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:highlight/highlight_core.dart';
 import 'package:meta/meta.dart';
@@ -387,17 +387,15 @@ class CodeController extends TextEditingController {
     Mode? language,
     AbstractAnalyzer analyzer = const DefaultLocalAnalyzer(),
     this.namedSectionParser,
-    Set<String> readOnlySectionNames = const {},
+    this._readOnlySectionNames = const {},
     Set<String> visibleSectionNames = const {},
     this.analysisResult = const AnalysisResult(issues: []),
     this.patternMap,
     this.readOnly = false,
     this.params = const EditorParams(),
     this.modifiers = defaultCodeModifiers,
-    bool highlightEnabled = false,
+    this._highlightEnabled = false,
   }) : _analyzer = analyzer,
-       _highlightEnabled = highlightEnabled,
-       _readOnlySectionNames = readOnlySectionNames,
        _code = Code.empty,
        _isTabReplacementEnabled = modifiers.any((e) => e is TabModifier) {
     setLanguage(language, analyzer: analyzer);
@@ -465,7 +463,15 @@ class CodeController extends TextEditingController {
 
   Future<void> analyzeCode() async {
     final codeSentToAnalysis = _code;
-    final result = await _analyzer.analyze(codeSentToAnalysis);
+    final AnalysisResult result;
+    try {
+      result = await _analyzer.analyze(codeSentToAnalysis);
+    } on Exception {
+      // Analysis is best effort: a DartPad outage or stall keeps the last
+      // good result instead of surfacing an unhandled async error from the
+      // unawaited callers.
+      return;
+    }
 
     if (_code.text != codeSentToAnalysis.text) {
       // If the code has been changed before we got analysis result, discard it.
@@ -1134,7 +1140,9 @@ class CodeController extends TextEditingController {
 
   bool _anySelectedLineUncommented() {
     return _anySelectedLine((line) {
-      for (final commentType in SingleLineComments.byMode[language] ?? []) {
+      final commentTypes =
+          SingleLineComments.byMode[language] ?? const <String>[];
+      for (final commentType in commentTypes) {
         if (line.trimLeft().startsWith(commentType) ||
             line.hasOnlyWhitespaces()) {
           return false;

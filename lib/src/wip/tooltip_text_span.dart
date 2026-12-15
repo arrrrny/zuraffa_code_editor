@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
-const double LINE_NUMBER_WIDTH = 42;
-const TextAlign LINE_NUMBER_ALIGN = TextAlign.right;
-const double LINE_NUMBER_MARGIN = 5;
+const double lineNumberWidth = 42;
+const TextAlign lineNumberAlign = TextAlign.right;
+const double lineNumberMargin = 5;
 
 class TooltipTextSpan extends WidgetSpan {
   TooltipTextSpan({
@@ -13,13 +13,13 @@ class TooltipTextSpan extends WidgetSpan {
          child: Tooltip(
            message: message,
            child: Container(
-             child: Text(number, textAlign: LINE_NUMBER_ALIGN, style: style),
-             padding: EdgeInsets.only(right: LINE_NUMBER_MARGIN),
+             padding: EdgeInsets.only(right: lineNumberMargin),
              decoration: BoxDecoration(
                color: Colors.red,
                borderRadius: BorderRadius.all(Radius.circular(4)),
              ),
-             width: LINE_NUMBER_WIDTH,
+             width: lineNumberWidth,
+             child: Text(number, textAlign: lineNumberAlign, style: style),
            ),
          ),
        );

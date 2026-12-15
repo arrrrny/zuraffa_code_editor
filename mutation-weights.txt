@@ -1,0 +1,3 @@
+# Mutant-mass weights for zmutation_gate
+# <repo-relative path> <mutant count>
+lib/src/analyzer/dartpad_analyzer.dart 11

@@ -371,6 +371,6 @@ class HiddenRanges {
   bool operator ==(Object other) {
     return other is HiddenRanges &&
         textLength == other.textLength &&
-        const ListEquality().equals(ranges, other.ranges);
+        const ListEquality<HiddenRange>().equals(ranges, other.ranges);
   }
 }

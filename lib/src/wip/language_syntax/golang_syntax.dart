@@ -35,8 +35,8 @@ Map<int, String> findGolangErrors(String text) {
       }
       commandFor += lines[i];
       if (commandFor.contains(RegExp("for.*:=")) &&
-          commandFor.contains(RegExp("for.*[\+-][\+-]"))) {
-        if (!commandFor.contains(RegExp("for.*:=.*;.*;.*[\+-][\+-]"))) {
+          commandFor.contains(RegExp("for.*[+-][+-]"))) {
+        if (!commandFor.contains(RegExp("for.*:=.*;.*;.*[+-][+-]"))) {
           errors.addAll({(i + 1): "Incorrect for statement"});
         }
       }

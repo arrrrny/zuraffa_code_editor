@@ -41,7 +41,7 @@ void main() {
       ac.mode = null;
       final nullResults = await ac.getSuggestions('f');
 
-      expect(initialResults, const []);
+      expect(initialResults, const <String>[]);
       expect(javaResults, ['false', 'final', 'finally', 'float', 'for']);
       expect(dartResults, [
         'factory',
@@ -51,7 +51,7 @@ void main() {
         'for',
         //'Function', // https://github.com/AKushWarrior/autotrie/issues/8
       ]);
-      expect(nullResults, const []);
+      expect(nullResults, const <String>[]);
     });
 
     test('Shows words from text', () async {
@@ -106,7 +106,7 @@ void main() {
         wholeWordGone.setText('key', 'foo foobar');
         wholeWordGone.setText('key', 'foo');
 
-        expect(await wholeWordGone.getSuggestions('foobar'), const []);
+        expect(await wholeWordGone.getSuggestions('foobar'), const <String>[]);
 
         final prefixGone = Autocompleter();
         prefixGone.setText('key', 'foo foobar');

@@ -1,4 +1,4 @@
-// ignore_for_file: avoid_dynamic_calls
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
@@ -11,21 +11,51 @@ import 'models/issue_type.dart';
 
 // Example for implementation of Analyzer for Dart.
 class DartPadAnalyzer extends AbstractAnalyzer {
+  DartPadAnalyzer({
+    http.Client? client,
+    Uri? endpoint,
+    this.timeout = const Duration(seconds: 20),
+  }) : _client = client ?? _sharedClient,
+       _endpoint = endpoint ?? Uri.parse(_url);
+
   static const _url =
       'https://stable.api.dartpad.dev/api/dartservices/v2/analyze';
 
+  /// One client for every analyzer in the process.
+  ///
+  /// An [http.Client] owns a connection pool, so a fresh client per call (the
+  /// old behavior) leaked one pool per analyze. The client lives for the
+  /// process; a caller that wants a different one injects it.
+  static final http.Client _sharedClient = http.Client();
+
+  final http.Client _client;
+  final Uri _endpoint;
+
+  /// Upper bound on one analyze request, so a stalled DartPad service cannot
+  /// leave the editor's debounced analysis pending forever.
+  final Duration timeout;
+
   @override
   Future<AnalysisResult> analyze(Code code) async {
-    final client = http.Client();
+    final response = await _client
+        .post(
+          _endpoint,
+          body: json.encode({'source': code.text}),
+          encoding: utf8,
+        )
+        .timeout(timeout);
 
-    final response = await client.post(
-      Uri.parse(_url),
-      body: json.encode({'source': code.text}),
-      encoding: utf8,
-    );
+    if (response.statusCode != 200) {
+      throw http.ClientException(
+        'DartPad analyzer responded with HTTP ${response.statusCode}',
+        _endpoint,
+      );
+    }
 
-    final decodedResponse = jsonDecode(utf8.decode(response.bodyBytes)) as Map;
-    final issueMaps = decodedResponse['issues'];
+    final decodedResponse = jsonDecode(utf8.decode(response.bodyBytes));
+    final issueMaps = decodedResponse is Map<String, dynamic>
+        ? decodedResponse['issues']
+        : null;
 
     if (issueMaps is! Iterable || (issueMaps.isEmpty)) {
       return const AnalysisResult(issues: []);
@@ -41,17 +71,17 @@ class DartPadAnalyzer extends AbstractAnalyzer {
 
 // Converts json to Issue object for the DartAnalyzer.
 Issue issueFromJson(Map<String, dynamic> json) {
-  final type = mapIssueType(json['kind']);
+  final type = mapIssueType(json['kind'] as String?);
   return Issue(
-    line: json['line'] - 1,
-    message: json['message'],
-    suggestion: json['correction'],
+    line: (json['line'] as int? ?? 1) - 1,
+    message: json['message'] as String? ?? '',
+    suggestion: json['correction'] as String?,
     type: type,
-    url: json['url'],
+    url: json['url'] as String?,
   );
 }
 
-IssueType mapIssueType(String type) {
+IssueType mapIssueType(String? type) {
   switch (type) {
     case 'error':
       return IssueType.error;

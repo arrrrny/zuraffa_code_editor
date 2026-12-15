@@ -50,10 +50,9 @@ class HiddenLineRanges with Equatable {
   const HiddenLineRanges._({
     required this.breakpoints,
     required this.fullLineCount,
-    required List<int?> fullToVisible,
-    required List<int> visibleToFull,
-  }) : _fullToVisible = fullToVisible,
-       _visibleToFull = visibleToFull;
+    required this._fullToVisible,
+    required this._visibleToFull,
+  });
 
   static const empty = HiddenLineRanges._(
     breakpoints: [],

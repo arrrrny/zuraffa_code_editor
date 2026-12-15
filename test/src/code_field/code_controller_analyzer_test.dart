@@ -68,6 +68,21 @@ void main() {
       }
     });
 
+    test('keeps the last result when analyze throws', () async {
+      when(
+        () => testAnalyzer.analyze(any()),
+      ).thenThrow(Exception('DartPad is down'));
+
+      const previous = AnalysisResult(issues: []);
+      final controller = CodeController(
+        analyzer: testAnalyzer,
+        analysisResult: previous,
+      );
+      await Future<void>.delayed(Duration.zero);
+
+      expect(controller.analysisResult, same(previous));
+    });
+
     test('Set language resets analyzer', () {
       final languages = [python, null];
       for (final language in languages) {

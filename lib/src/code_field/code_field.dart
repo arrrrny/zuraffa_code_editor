@@ -1,9 +1,10 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:linked_scroll_controller/linked_scroll_controller.dart';
+import 'package:zuraffa_ui/zuraffa_ui.dart';
 
 import '../code_theme/code_theme.dart';
 import '../gutter/gutter.dart';
@@ -824,10 +825,18 @@ class _CodeFieldState extends State<CodeField> {
     const rootKey = 'root';
 
     final themeData = Theme.of(context);
+    // The skin lane's theme is the editor's preferred palette: a field dropped
+    // into a ZuraffaApp reads the same colors and type scale the surrounding
+    // components do. Material's theme is the fallback for hosts that never
+    // mounted one.
+    final zfaTheme = ZfaTheme.maybeOf(context);
+    final zfaColorScheme = zfaTheme?.colorScheme;
+    final zfaTextTheme = zfaTheme?.textTheme;
     final styles = CodeTheme.of(context)?.styles;
     _backgroundCol =
         widget.background ??
         styles?[rootKey]?.backgroundColor ??
+        zfaColorScheme?.background ??
         DefaultStyles.backgroundColor;
 
     if (widget.decoration != null) {
@@ -838,12 +847,19 @@ class _CodeFieldState extends State<CodeField> {
     // non-null until then, so resolving earlier would strand the popup on
     // `DefaultStyles.backgroundColor` and never reach the card colour.
     _popupBackground =
-        widget.autocompleteBackground ?? _backgroundCol ?? themeData.cardColor;
+        widget.autocompleteBackground ??
+        _backgroundCol ??
+        zfaColorScheme?.popover ??
+        themeData.cardColor;
 
     final defaultTextStyle = TextStyle(
-      color: styles?[rootKey]?.color ?? DefaultStyles.textColor,
-      fontSize: themeData.textTheme.titleMedium?.fontSize,
-      height: themeData.textTheme.titleMedium?.height,
+      color:
+          styles?[rootKey]?.color ??
+          zfaColorScheme?.foreground ??
+          DefaultStyles.textColor,
+      fontSize:
+          zfaTextTheme?.p.fontSize ?? themeData.textTheme.titleMedium?.fontSize,
+      height: zfaTextTheme?.p.height ?? themeData.textTheme.titleMedium?.height,
     );
 
     textStyle = defaultTextStyle.merge(widget.textStyle);

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zuraffa_code_editor/src/code_modifiers/close_block_code_modifier.dart';
 import 'package:zuraffa_code_editor/src/code_field/editor_params.dart';

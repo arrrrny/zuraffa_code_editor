@@ -150,7 +150,7 @@ void main() {
       final code = CodeController(text: layout, language: xml).code;
 
       expect(code.foldableBlocks, [_block(2, 13), _block(9, 11)]);
-      expect(code.invalidBlocks, const []);
+      expect(code.invalidBlocks, const <InvalidFoldableBlock>[]);
     });
   });
 }
