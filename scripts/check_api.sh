@@ -25,4 +25,9 @@ case "${1:-}" in
     *) echo "check_api: unknown argument: $1" >&2; exit 2 ;;
 esac
 
-exec dart run api_summary "$MODE" --allow-non-public-types
+# --allow-non-public-types is a --check-only flag (api_summary rejects it with
+# --write), so the regeneration path passes it nothing.
+if [ "$MODE" = --check ]; then
+    exec dart run api_summary --check --allow-non-public-types
+fi
+exec dart run api_summary --write

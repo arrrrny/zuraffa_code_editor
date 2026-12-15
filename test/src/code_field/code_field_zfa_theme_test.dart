@@ -1,11 +1,30 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:zuraffa_code_editor/src/wip/autocomplete/popup.dart';
 import 'package:zuraffa_code_editor/zuraffa_code_editor.dart';
 import 'package:zuraffa_ui/zfa.dart';
 
 const _background = Color(0xFF00FF00);
 const _foreground = Color(0xFF0000FF);
 const _popover = Color(0xFFFF0000);
+
+/// The `Container` inside [Popup] paints the suggestion popup's background.
+Color? _popupBackground(WidgetTester tester) {
+  final decoration =
+      tester
+              .widget<Container>(
+                find
+                    .descendant(
+                      of: find.byType(Popup),
+                      matching: find.byType(Container),
+                    )
+                    .last,
+              )
+              .decoration
+          as BoxDecoration;
+
+  return decoration.color;
+}
 
 ZfaThemeData _theme({ShadTextTheme? textTheme}) => ZfaThemeData(
   brightness: Brightness.light,
@@ -76,5 +95,14 @@ void main() {
     final style = tester.widget<TextField>(find.byType(TextField)).style;
     expect(style?.fontSize, 7.5);
     expect(style?.height, 1.25);
+
+    // `windowSize` is filled in a post-frame callback, and the popup is only
+    // built once it is non-null.
+    await tester.pump();
+    controller.popupController.show(const ['abc']);
+    await tester.pump();
+    addTearDown(controller.popupController.hide);
+
+    expect(_popupBackground(tester), _popover);
   });
 }

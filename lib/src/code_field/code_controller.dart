@@ -463,7 +463,15 @@ class CodeController extends TextEditingController {
 
   Future<void> analyzeCode() async {
     final codeSentToAnalysis = _code;
-    final result = await _analyzer.analyze(codeSentToAnalysis);
+    final AnalysisResult result;
+    try {
+      result = await _analyzer.analyze(codeSentToAnalysis);
+    } on Exception {
+      // Analysis is best effort: a DartPad outage or stall keeps the last
+      // good result instead of surfacing an unhandled async error from the
+      // unawaited callers.
+      return;
+    }
 
     if (_code.text != codeSentToAnalysis.text) {
       // If the code has been changed before we got analysis result, discard it.

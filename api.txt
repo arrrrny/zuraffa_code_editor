@@ -438,6 +438,8 @@ dart:ui:
   TextRange (referenced)
 package:equatable/src/equatable.dart (^3.0.0):
   Equatable (referenced)
+package:flutter/src/foundation/change_notifier.dart ({sdk: flutter}):
+  ValueNotifier (referenced)
 package:flutter/src/foundation/key.dart ({sdk: flutter}):
   Key (referenced)
 package:flutter/src/gestures/events.dart ({sdk: flutter}):
@@ -496,8 +498,6 @@ package:highlight/src/result.dart (^0.7.0):
   Result (referenced)
 package:http/src/client.dart (^1.1.0):
   Client (referenced)
-package:listen/src/listen.dart:
-  ValueNotifier (referenced)
 package:material_ui/src/text_selection_theme.dart (^1.14.0):
   TextSelectionThemeData (referenced)
 package:re_editor/src/re_editor.dart (^0.10.0):
