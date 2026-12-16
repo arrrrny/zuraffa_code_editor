@@ -55,3 +55,4 @@ pubspec.lock
 
 # Mutation sweep output (zmutation_gate --run)
 mutation-out/
+.zread/
