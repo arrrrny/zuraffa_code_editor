@@ -51,7 +51,7 @@ Measured in a fresh clone of `master` (Flutter 3.50.1 / Dart 3.14.0,
 | `url_launcher_android` | 6.3.35 | 6.3.35 | taken by resolution | transitive via `url_launcher` |
 | `url_launcher_windows` | 3.1.7 | 3.1.7 | taken by resolution | transitive via `url_launcher` |
 | `isolate_manager` | 4.1.5+1 | 6.3.2 | **left** — 4 → 6 major migration owned by `re_editor` | `re_editor 0.10.0` (latest) declares `isolate_manager: ^4.1.5+1` |
-| `isolate_contactor` | 4.1.0 | 4.2.0 | **left** — 4.2.0 cannot resolve against the graph's `web 1.1.1` | `isolate_contactor 4.2.0` needs `web: ^0.5.1`; `isolate_manager 4.1.5+1` holds `isolate_contactor ^4.0.0`; the package is discontinued in favour of `isolate_manager` |
+| `isolate_contactor` | 4.1.0 | 4.2.0 | **left** — 4.2.0 cannot resolve against the graph's `web ^1.x` | `isolate_contactor 4.2.0` needs `web: ^0.5.1`; `isolate_manager 4.1.5+1` holds `isolate_contactor ^4.0.0`; the package is discontinued in favour of `isolate_manager` |
 | `material_color_utilities` | 0.13.0 | 0.13.1 | **left** — pinned exactly by the Flutter SDK | `flutter 3.50.1` declares `material_color_utilities: 0.13.0`; `material_ui 1.14.0` allows `^0.13.0` |
 | `test_api` | 0.7.14 | 0.7.16 | **left** — pinned exactly by the Flutter SDK | `flutter_test` declares `test_api: 0.7.14` |
 | `xml` | 7.1.0 | 7.2.0 | **left** — fleet policy override, not drift | `dependency_overrides: xml: 7.1.0`; additionally `vector_graphics_compiler 1.3.9` caps `xml: ">=6.3.0 <=7.0.1"` |
