@@ -13,7 +13,6 @@ dependencies:
   cupertino_ui: ^1.1.7
   flutter_highlight: ^0.7.0
   highlight: ^0.7.0
-  http: ^1.1.0
   material_ui: ^1.14.0
   zuraffa_ui: ^8.0.0-dev.47
 
