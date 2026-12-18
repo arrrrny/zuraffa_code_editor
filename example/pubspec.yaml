@@ -14,7 +14,7 @@ dependencies:
   flutter_highlight: ^0.7.0
   highlight: ^0.7.0
   material_ui: ^1.14.0
-  zuraffa_ui: ^8.0.0-dev.47
+  zuraffa_ui: ^8.0.0-dev.51
 
 dev_dependencies:
   flutter_test: { sdk: flutter }
