@@ -12,7 +12,7 @@ import '../line_numbers/gutter_style.dart';
 import '../search/widget/search_widget.dart';
 import '../sizes.dart';
 import '../wip/autocomplete/popup.dart';
-import '../wip/autocomplete/popup_controller.dart';
+import '../presentation/popup_controller.dart';
 import 'actions/page_scroll.dart';
 import 'code_controller.dart';
 import 'code_field_re.dart';

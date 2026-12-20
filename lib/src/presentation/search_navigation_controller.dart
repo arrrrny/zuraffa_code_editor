@@ -3,10 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import '../code_field/code_controller.dart';
 import '../folding/foldable_block.dart';
 import '../folding/foldable_block_type.dart';
-import 'match.dart';
-import 'result.dart';
-import 'search_navigation_state.dart';
-import 'widget/search_navigation_widget.dart';
+import '../search/match.dart';
+import '../search/result.dart';
+import '../search/search_navigation_state.dart';
+import '../search/widget/search_navigation_widget.dart';
 
 /// Controller that navigates through the [SearchResult].
 ///

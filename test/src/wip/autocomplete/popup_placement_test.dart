@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zuraffa_code_editor/src/wip/autocomplete/popup.dart';
-import 'package:zuraffa_code_editor/src/wip/autocomplete/popup_controller.dart';
+import 'package:zuraffa_code_editor/src/presentation/popup_controller.dart';
 
 /// Where the popup lands. Upstream `akvelon/flutter-code-editor#205` (our #84)
 /// reported the popup getting cut off: it is inserted into the full-screen

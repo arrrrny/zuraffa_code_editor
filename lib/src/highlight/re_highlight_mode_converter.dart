@@ -127,14 +127,14 @@ class ReHighlightModeConverter {
   /// separated by spaces, so a list with a double space in it would compile
   /// into an empty keyword that matches everywhere. The words are split here
   /// instead, which drops the empty ones.
-  dynamic _convertKeywords(dynamic keywords) {
+  Object? _convertKeywords(Object? keywords) {
     if (keywords is String) {
       return _splitKeywords(keywords);
     }
 
     if (keywords is Map) {
-      final converted = <String, dynamic>{};
-      keywords.cast<String, dynamic>().forEach((key, value) {
+      final converted = <String, Object?>{};
+      keywords.cast<String, Object?>().forEach((key, value) {
         if (key == r'$pattern') {
           // The keyword pattern is a regular expression, not a word list.
           converted[key] = value;

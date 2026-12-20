@@ -85,7 +85,6 @@ class GutterWidget extends StatelessWidget {
     final tableRows = List.generate(
       code.hiddenLineRanges.visibleLineNumbers.length,
       (i) => TableRow(
-        // ignore: prefer_const_literals_to_create_immutables
         children: [
           _sized(const SizedBox(), i),
           _sized(const SizedBox(), i),

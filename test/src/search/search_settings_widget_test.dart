@@ -1,5 +1,5 @@
 import 'package:zuraffa_code_editor/src/search/settings.dart';
-import 'package:zuraffa_code_editor/src/search/settings_controller.dart';
+import 'package:zuraffa_code_editor/src/presentation/search_settings_controller.dart';
 import 'package:zuraffa_code_editor/src/search/widget/search_settings_widget.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';

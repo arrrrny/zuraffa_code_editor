@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
-import 'package:zuraffa_code_editor/src/wip/autocomplete/popup_controller.dart';
+import 'package:zuraffa_code_editor/src/presentation/popup_controller.dart';
 
 void main() {
   Future<PopupController> pumpList(

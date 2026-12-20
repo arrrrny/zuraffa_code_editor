@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../settings_controller.dart';
+import '../../presentation/search_settings_controller.dart';
 
 const _hintText = 'Search…';
 

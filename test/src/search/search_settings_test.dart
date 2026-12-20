@@ -1,7 +1,7 @@
 import 'package:zuraffa_code_editor/src/search/match.dart';
 import 'package:zuraffa_code_editor/src/search/result.dart';
 import 'package:zuraffa_code_editor/src/search/settings.dart';
-import 'package:zuraffa_code_editor/src/search/settings_controller.dart';
+import 'package:zuraffa_code_editor/src/presentation/search_settings_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../common/create_app.dart';

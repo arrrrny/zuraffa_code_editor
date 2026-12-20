@@ -186,7 +186,7 @@ abstract class AbstractFoldableBlockParser {
         case LineSemantics.blank:
           break;
 
-        default: // ignore: no_default_cases
+        default:
           addIfFound();
           return;
       }

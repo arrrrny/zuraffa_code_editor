@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
-import 'settings.dart';
-import 'widget/search_settings_widget.dart';
+import '../search/settings.dart';
+import '../search/widget/search_settings_widget.dart';
 
 /// Controller that is responsible for storing [SearchSettings]
 /// and notifying the listeners whenever the [value] changes.

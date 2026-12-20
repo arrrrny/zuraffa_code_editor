@@ -1,5 +1,3 @@
-// ignore_for_file: use_string_buffers
-
 import 'package:charcode/ascii.dart';
 import 'package:highlight/highlight_core.dart';
 import 'package:tuple/tuple.dart';

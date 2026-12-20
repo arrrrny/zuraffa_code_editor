@@ -4,8 +4,8 @@
 /// `autotrie` imports `dart:io` in its only entry point, so anything that
 /// reached the autocompleter failed to compile for the web. The two
 /// file-persistence methods that need it are not used here, so they are
-/// dropped along with the Hive integration; only the in-memory surface is
-/// ported, which is what `Autocompleter` consumes.
+/// dropped with the persistence layer; only the in-memory surface is ported,
+/// which is what `Autocompleter` consumes.
 library;
 
 class AutoComplete {

@@ -35,8 +35,8 @@ class Autocompleter {
       _parseStringKeywords(keywords);
     } else if (keywords is Map<String, String>) {
       _parseStringStringKeywords(keywords);
-    } else if (keywords is Map<String, dynamic>) {
-      _parseStringDynamicKeywords(keywords);
+    } else if (keywords is Map<String, Object?>) {
+      _parseObjectKeywords(keywords);
     } else {
       throw Exception(
         'Unknown keywords type: ${keywords.runtimeType}, $keywords',
@@ -60,7 +60,7 @@ class Autocompleter {
     map.values.forEach(_parseStringKeywords);
   }
 
-  void _parseStringDynamicKeywords(Map<String, dynamic> map) {
+  void _parseObjectKeywords(Map<String, Object?> map) {
     _addKeywords(map.keys);
   }
 
