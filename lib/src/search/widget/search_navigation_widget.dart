@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../search_navigation_controller.dart';
+import '../../presentation/search_navigation_controller.dart';
 
 const _iconSize = 20.0;
 

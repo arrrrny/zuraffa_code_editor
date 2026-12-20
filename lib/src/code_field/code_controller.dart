@@ -1,5 +1,3 @@
-// ignore_for_file: parameter_assignments
-
 import 'dart:async';
 
 import 'package:collection/collection.dart';
@@ -17,13 +15,13 @@ import '../highlight/mode_patches.dart';
 import '../highlight/sub_languages.dart';
 import '../history/code_history_controller.dart';
 import '../history/code_history_record.dart';
-import '../search/controller.dart';
+import '../presentation/code_search_controller.dart';
 import '../search/result.dart';
-import '../search/search_navigation_controller.dart';
-import '../search/settings_controller.dart';
+import '../presentation/search_navigation_controller.dart';
+import '../presentation/search_settings_controller.dart';
 import '../single_line_comments/parser/single_line_comments.dart';
 import '../util/string_util.dart';
-import '../wip/autocomplete/popup_controller.dart';
+import '../presentation/popup_controller.dart';
 import 'actions/comment_uncomment.dart';
 import 'actions/copy.dart';
 import 'actions/dismiss.dart';

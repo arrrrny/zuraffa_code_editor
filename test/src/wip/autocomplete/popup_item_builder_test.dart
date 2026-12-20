@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zuraffa_code_editor/src/wip/autocomplete/popup.dart';
-import 'package:zuraffa_code_editor/src/wip/autocomplete/popup_controller.dart';
+import 'package:zuraffa_code_editor/src/presentation/popup_controller.dart';
 
 /// A host that wants its own suggestion row. Upstream
 /// `akvelon/flutter-code-editor#211` (our #87): "the widget cannot be

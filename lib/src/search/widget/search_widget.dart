@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../controller.dart';
+import '../../presentation/code_search_controller.dart';
 import 'focus_rediretor.dart';
 import 'search_navigation_widget.dart';
 import 'search_settings_widget.dart';

@@ -1,6 +1,6 @@
 import 'package:zuraffa_code_editor/src/code/code.dart';
 import 'package:zuraffa_code_editor/src/code_field/code_controller.dart';
-import 'package:zuraffa_code_editor/src/search/controller.dart';
+import 'package:zuraffa_code_editor/src/presentation/code_search_controller.dart';
 import 'package:zuraffa_code_editor/src/search/result.dart';
 import 'package:zuraffa_code_editor/src/search/settings.dart';
 import 'package:zuraffa_code_editor/src/search/widget/search_widget.dart';

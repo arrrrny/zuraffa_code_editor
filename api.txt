@@ -6,7 +6,7 @@ package:zuraffa_code_editor/zuraffa_code_editor.dart:
   issueLineComparator (static getter: int Function(Issue, Issue))
   issueLineComparator= (static setter: int Function(Issue, Issue))
   disableBuiltInSearchIfWeb (function: void Function())
-  issueFromJson (function: Issue Function(Map<String, dynamic>))
+  issueFromJson (function: Issue Function(Map<String, Object?>))
   mapIssueType (function: IssueType Function(String?))
   scrollOffsetOrZero (function: double Function(ScrollController), visible for testing)
   wordSplitPatternForScan (function: RegExp Function(), visible for testing)
@@ -399,8 +399,10 @@ package:zuraffa_code_editor/src/history/code_history_controller.dart:
   CodeHistoryController (non-public)
 package:zuraffa_code_editor/src/history/code_history_record.dart:
   CodeHistoryRecord (non-public)
-package:zuraffa_code_editor/src/search/controller.dart:
+package:zuraffa_code_editor/src/presentation/code_search_controller.dart:
   CodeSearchController (non-public)
+package:zuraffa_code_editor/src/presentation/popup_controller.dart:
+  PopupController (non-public)
 package:zuraffa_code_editor/src/search/result.dart:
   SearchResult (non-public)
 package:zuraffa_code_editor/src/single_line_comments/single_line_comment.dart:
@@ -409,8 +411,6 @@ package:zuraffa_code_editor/src/util/edit_type.dart:
   EditType (non-public)
 package:zuraffa_code_editor/src/util/inclusive_range.dart:
   InclusiveRange (non-public)
-package:zuraffa_code_editor/src/wip/autocomplete/popup_controller.dart:
-  PopupController (non-public)
 dart:async:
   Future (referenced)
   FutureOr (referenced)
@@ -438,8 +438,6 @@ dart:ui:
   TextRange (referenced)
 package:equatable/src/equatable.dart (^3.0.0):
   Equatable (referenced)
-package:flutter/src/foundation/change_notifier.dart ({sdk: flutter}):
-  ValueNotifier (referenced)
 package:flutter/src/foundation/key.dart ({sdk: flutter}):
   Key (referenced)
 package:flutter/src/gestures/events.dart ({sdk: flutter}):
@@ -496,8 +494,10 @@ package:highlight/src/mode.dart (^0.7.0):
   Mode (referenced)
 package:highlight/src/result.dart (^0.7.0):
   Result (referenced)
-package:http/src/client.dart (^1.1.0):
+package:http/src/client.dart (^1.7.0):
   Client (referenced)
+package:listen/src/listen.dart:
+  ValueNotifier (referenced)
 package:material_ui/src/text_selection_theme.dart (^1.14.0):
   TextSelectionThemeData (referenced)
 package:re_editor/src/re_editor.dart (^0.10.0):

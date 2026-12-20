@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 
 import '../../sizes.dart';
-import 'popup_controller.dart';
+import '../../presentation/popup_controller.dart';
 
 /// Popup window displaying the list of possible completions
 class Popup extends StatefulWidget {
@@ -137,7 +137,6 @@ class PopupState extends State<Popup> {
           ),
           // Container is used because the vertical borders
           // in DecoratedBox are hidden under scroll.
-          // ignore: use_decorated_box
           child: Container(
             decoration: BoxDecoration(
               color: widget.backgroundColor,

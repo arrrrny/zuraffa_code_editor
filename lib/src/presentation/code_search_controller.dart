@@ -7,14 +7,14 @@ import 'package:meta/meta.dart';
 import '../code/code.dart';
 import '../code/key_event.dart';
 import '../code_field/code_controller.dart';
-import 'result.dart';
+import '../search/result.dart';
 import 'search_navigation_controller.dart';
-import 'settings.dart';
-import 'settings_controller.dart';
-import 'strategies/abstract.dart';
-import 'strategies/plain_case_insensitive.dart';
-import 'strategies/plain_case_sensitive.dart';
-import 'strategies/regexp.dart';
+import '../search/settings.dart';
+import 'search_settings_controller.dart';
+import '../search/strategies/abstract.dart';
+import '../search/strategies/plain_case_insensitive.dart';
+import '../search/strategies/plain_case_sensitive.dart';
+import '../search/strategies/regexp.dart';
 
 const _hidingCheckInterval = Duration(milliseconds: 1000);
 

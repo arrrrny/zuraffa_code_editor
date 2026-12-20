@@ -53,7 +53,7 @@ class DartPadAnalyzer extends AbstractAnalyzer {
     }
 
     final decodedResponse = jsonDecode(utf8.decode(response.bodyBytes));
-    final issueMaps = decodedResponse is Map<String, dynamic>
+    final issueMaps = decodedResponse is Map<String, Object?>
         ? decodedResponse['issues']
         : null;
 
@@ -62,7 +62,7 @@ class DartPadAnalyzer extends AbstractAnalyzer {
     }
 
     final issues = issueMaps
-        .cast<Map<String, dynamic>>()
+        .cast<Map<String, Object?>>()
         .map(issueFromJson)
         .toList(growable: false);
     return AnalysisResult(issues: issues);
@@ -70,7 +70,7 @@ class DartPadAnalyzer extends AbstractAnalyzer {
 }
 
 // Converts json to Issue object for the DartAnalyzer.
-Issue issueFromJson(Map<String, dynamic> json) {
+Issue issueFromJson(Map<String, Object?> json) {
   final type = mapIssueType(json['kind'] as String?);
   return Issue(
     line: (json['line'] as int? ?? 1) - 1,

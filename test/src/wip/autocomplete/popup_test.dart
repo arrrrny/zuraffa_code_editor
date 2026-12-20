@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zuraffa_code_editor/src/wip/autocomplete/popup.dart';
-import 'package:zuraffa_code_editor/src/wip/autocomplete/popup_controller.dart';
+import 'package:zuraffa_code_editor/src/presentation/popup_controller.dart';
 
 /// The completion popup is a wip module, but it is wired into the field, so its
 /// item gestures are part of the editing surface: a single tap commits the word

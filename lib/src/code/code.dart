@@ -600,7 +600,6 @@ class Code {
   /// happens to start on the same line — a stale block is skipped.
   Code foldedBlock(FoldableBlock block) {
     if (foldedBlocks.contains(block) || !foldableBlocks.contains(block)) {
-      // ignore: avoid_returning_this
       return this;
     }
 
@@ -619,7 +618,6 @@ class Code {
   Code unfoldedAt(int line) {
     final block = _getFoldableBlockByStartLine(line);
     if (block == null || !foldedBlocks.contains(block)) {
-      // ignore: avoid_returning_this
       return this;
     }
 
