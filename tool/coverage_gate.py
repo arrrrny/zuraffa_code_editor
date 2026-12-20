@@ -118,7 +118,7 @@ EXEMPT_LINES: Dict[str, Dict[int, str]] = {
     # the second loop below, which adds a toggle for every folded block — so the
     # lambda built here is discarded before it can ever be tapped.
     "lib/src/gutter/gutter.dart": {
-        269: "the folded-block loop below overwrites this toggle",
+        268: "the folded-block loop below overwrites this toggle",
     },
     # `_getErrorPopup()` is called from the `MouseRegion.onEnter` handler: a
     # widget can only receive an enter event (be hit-tested) after it has been
@@ -129,7 +129,7 @@ EXEMPT_LINES: Dict[str, Dict[int, str]] = {
     # `_getNextOrFirstMatchIndex()` only returns null when the match list is
     # empty, and the guard two lines above has already ruled that out — so this
     # throw is unreachable.
-    "lib/src/search/search_navigation_controller.dart": {
+    "lib/src/presentation/search_navigation_controller.dart": {
         60: "unreachable defensive throw, matches are already checked non-empty",
     },
 }
