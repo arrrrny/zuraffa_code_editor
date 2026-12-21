@@ -1,7 +1,7 @@
 name: example
 description: Example
 publish_to: 'none'
-version: 8.0.0-dev.47
+version: 8.0.0-dev.58
 
 environment:
   sdk: '>=3.13.0 <4.0.0'
@@ -14,7 +14,7 @@ dependencies:
   flutter_highlight: ^0.7.0
   highlight: ^0.7.0
   material_ui: ^1.14.0
-  zuraffa_ui: ^8.0.0-dev.51
+  zuraffa_ui: ^8.0.0-dev.58
 
 dev_dependencies:
   flutter_test: { sdk: flutter }
@@ -30,6 +30,8 @@ flutter:
 # dependency_overrides are stripped on publish.
 dependency_overrides:
   xml: 7.1.0
+
+
 
 
 
