@@ -78,9 +78,8 @@ void main() {
     test('CommentUncommentAction comments the selection out', () {
       final controller = pumpController();
 
-      CommentUncommentAction(
-        controller: controller,
-      ).invoke(const CommentUncommentIntent());
+      CommentUncommentAction(controller: controller)
+          .invoke(const CommentUncommentIntent());
 
       expect(controller.text, '// void main() {}');
     });

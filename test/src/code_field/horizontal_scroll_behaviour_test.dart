@@ -93,37 +93,36 @@ void main() {
         expect(
           _horizontalPosition(tester).pixels,
           greaterThan(0),
-          reason:
-              'the drag must scroll the code area past the left edge of the text',
+          reason: 'the drag must scroll the code area past the left edge of the text',
         );
       } finally {
         debugDefaultTargetPlatformOverride = null;
       }
     });
 
-    testWidgets('an android platform override leaves the drag to text selection', (
-      tester,
-    ) async {
-      debugDefaultTargetPlatformOverride = TargetPlatform.android;
-      try {
-        await _pumpField(tester, text: _longLine);
-        expect(_horizontalPosition(tester).pixels, 0);
+    testWidgets(
+      'an android platform override leaves the drag to text selection',
+      (tester) async {
+        debugDefaultTargetPlatformOverride = TargetPlatform.android;
+        try {
+          await _pumpField(tester, text: _longLine);
+          expect(_horizontalPosition(tester).pixels, 0);
 
-        await _dragCodeLeft(tester);
+          await _dragCodeLeft(tester);
 
-        // Flutter's own behaviour, not a defect this package can fix:
-        // `TextField` claims the horizontal drag for text selection on android,
-        // so the ancestor scroll view never sees it.
-        expect(
-          _horizontalPosition(tester).pixels,
-          0,
-          reason:
-              'TextField claims the drag for text selection on non-Apple platforms',
-        );
-      } finally {
-        debugDefaultTargetPlatformOverride = null;
-      }
-    });
+          // Flutter's own behaviour, not a defect this package can fix:
+          // `TextField` claims the horizontal drag for text selection on android,
+          // so the ancestor scroll view never sees it.
+          expect(
+            _horizontalPosition(tester).pixels,
+            0,
+            reason: 'TextField claims the drag for text selection on non-Apple platforms',
+          );
+        } finally {
+          debugDefaultTargetPlatformOverride = null;
+        }
+      },
+    );
   });
 
   group('the caret is revealed horizontally', () {
@@ -143,8 +142,7 @@ void main() {
       expect(
         controller.selection.start,
         _longLine.length,
-        reason:
-            'the caret starts at the end of the long line, so it must be revealed',
+        reason: 'the caret starts at the end of the long line, so it must be revealed',
       );
       expect(
         _horizontalPosition(tester).pixels,

@@ -942,9 +942,8 @@ class _CodeFieldState extends State<CodeField> {
     );
 
     final editingField = Theme(
-      data: Theme.of(
-        context,
-      ).copyWith(textSelectionTheme: widget.textSelectionTheme),
+      data: Theme.of(context)
+          .copyWith(textSelectionTheme: widget.textSelectionTheme),
       // The tint layer is only in the tree when a host asked for one, so a
       // field with neither lineBackgroundBuilder nor currentLineColor keeps its
       // exact widget tree.

@@ -176,9 +176,8 @@ void main() {
         textDirection: TextDirection.ltr,
         text: TextSpan(
           text: 'a',
-          style: DefaultTextStyle.of(
-            tester.element(find.byType(CodeField)),
-          ).style,
+          style: DefaultTextStyle.of(tester.element(find.byType(CodeField)))
+              .style,
         ),
       )..layout();
       addTearDown(textWidth.dispose);

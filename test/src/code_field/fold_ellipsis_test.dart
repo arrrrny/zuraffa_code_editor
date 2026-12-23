@@ -209,9 +209,10 @@ final config = ScraperConfig(
       controller.selection = const TextSelection.collapsed(offset: 0);
       controller.text = '// c\n${controller.text}';
 
-      final marked = _plainTextOf(
-        _spanOf(controller),
-      ).split('\n').where((line) => line.contains(' …')).toList();
+      final marked = _plainTextOf(_spanOf(controller))
+          .split('\n')
+          .where((line) => line.contains(' …'))
+          .toList();
       expect(marked, ['  parsers: [  ], …']);
     });
 
