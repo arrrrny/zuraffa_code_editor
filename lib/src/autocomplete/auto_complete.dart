@@ -157,9 +157,8 @@ class _TrieSearchTree {
       for (var i = 0; i < returner.length; i++) returner[i]: i,
     };
     returner.sort((TrieString a, TrieString b) {
-      final byScore = sort(
-        SortValue(b.lastInsert, b.hits),
-      ).compareTo(sort(SortValue(a.lastInsert, a.hits)));
+      final byScore = sort(SortValue(b.lastInsert, b.hits))
+          .compareTo(sort(SortValue(a.lastInsert, a.hits)));
       if (byScore != 0) return byScore;
       return dfsIndex[a]!.compareTo(dfsIndex[b]!);
     });

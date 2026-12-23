@@ -119,9 +119,8 @@ void main() {
       tester,
     ) async {
       final theme = emptyTextTheme().copyWith(
-        colorScheme: ColorScheme.fromSwatch(
-          primarySwatch: Colors.blue,
-        ).copyWith(onSurface: Colors.purple),
+        colorScheme: ColorScheme.fromSwatch(primarySwatch: Colors.blue)
+            .copyWith(onSurface: Colors.purple),
         textTheme: const TextTheme(
           bodyLarge: TextStyle(color: Color(0xff112233)),
         ),
@@ -155,9 +154,8 @@ void main() {
       tester,
     ) async {
       final theme = emptyTextTheme().copyWith(
-        colorScheme: ColorScheme.fromSwatch(
-          primarySwatch: Colors.blue,
-        ).copyWith(onSurface: Colors.purple),
+        colorScheme: ColorScheme.fromSwatch(primarySwatch: Colors.blue)
+            .copyWith(onSurface: Colors.purple),
       );
 
       final controller = await _pumpField(tester, theme: theme);

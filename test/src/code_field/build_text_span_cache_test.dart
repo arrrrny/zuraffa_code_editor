@@ -362,9 +362,8 @@ void main() {
       final searched = _span(controller, context);
       expect(identical(plain, searched), isFalse);
       expect(
-        _leavesOf(
-          searched,
-        ).any((leaf) => leaf.style?.backgroundColor == matchBackgroundColor),
+        _leavesOf(searched)
+            .any((leaf) => leaf.style?.backgroundColor == matchBackgroundColor),
         isTrue,
         reason: 'The matches must actually be highlighted, not just changed',
       );
@@ -399,9 +398,8 @@ void main() {
 
       expect(identical(searched, closed), isFalse);
       expect(
-        _leavesOf(
-          closed,
-        ).any((leaf) => leaf.style?.backgroundColor == matchBackgroundColor),
+        _leavesOf(closed)
+            .any((leaf) => leaf.style?.backgroundColor == matchBackgroundColor),
         isFalse,
       );
 

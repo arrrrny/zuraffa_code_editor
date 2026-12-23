@@ -223,9 +223,11 @@ void main() {
 
         value = value.tabsToSpaces(_spaceCount);
 
-        int tabsBefore(int offset) => RegExp(
-          '\t',
-        ).allMatches(_codeWithTabs).where((m) => m.start < offset).length;
+        int tabsBefore(int offset) =>
+            RegExp('\t')
+                .allMatches(_codeWithTabs)
+                .where((m) => m.start < offset)
+                .length;
 
         expect(
           value.composing,

@@ -15,9 +15,8 @@ void main() {
 
       registerFallbackValue(Code.empty);
       // ignore: discarded_futures
-      when(
-        () => testAnalyzer.analyze(any()),
-      ).thenAnswer((_) async => const AnalysisResult(issues: []));
+      when(() => testAnalyzer.analyze(any()))
+          .thenAnswer((_) async => const AnalysisResult(issues: []));
     });
 
     test('Initialize', () async {
@@ -69,9 +68,8 @@ void main() {
     });
 
     test('keeps the last result when analyze throws', () async {
-      when(
-        () => testAnalyzer.analyze(any()),
-      ).thenThrow(Exception('DartPad is down'));
+      when(() => testAnalyzer.analyze(any()))
+          .thenThrow(Exception('DartPad is down'));
 
       const previous = AnalysisResult(issues: []);
       final controller = CodeController(

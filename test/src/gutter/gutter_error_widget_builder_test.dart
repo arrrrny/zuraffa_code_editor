@@ -18,9 +18,8 @@ const _source = 'class A {\n  void m() {}\n}\n';
 class TestAnalyzer extends Mock implements AbstractAnalyzer {
   void setIssues(List<Issue> issues) {
     // ignore: discarded_futures
-    when(
-      () => analyze(any()),
-    ).thenAnswer((_) async => AnalysisResult(issues: issues));
+    when(() => analyze(any()))
+        .thenAnswer((_) async => AnalysisResult(issues: issues));
   }
 }
 
