@@ -14,8 +14,8 @@ topics:
   - zuraffa
 
 environment:
-  sdk: ">=3.13.0 <4.0.0"
-  flutter: ">=3.47.0"
+  sdk: ">=3.14.0 <4.0.0"
+  flutter: ">=3.50.0"
 
 # Every platform is genuinely supported - nothing in the graph reaches
 # `dart:io` since `autotrie` was replaced (#23), which is what pana derives
