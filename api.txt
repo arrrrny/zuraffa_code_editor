@@ -1,6 +1,6 @@
 environment:
-  flutter: >=3.47.0
-  sdk: ^3.13.0
+  flutter: >=3.50.0
+  sdk: ^3.14.0
 package:zuraffa_code_editor/zuraffa_code_editor.dart:
   defaultIssueIcon (static const getter: IconData = IconData(57657, fontFamily: 'MaterialIcons'))
   issueLineComparator (static getter: int Function(Issue, Issue))

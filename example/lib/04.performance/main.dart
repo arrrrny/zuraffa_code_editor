@@ -42,11 +42,10 @@ final controllers = {
   'CodeController, Java': CodeController(language: java),
 };
 
-typedef FieldFactory =
-    Widget Function({
-      required TextEditingController controller,
-      required bool expands,
-    });
+typedef FieldFactory = Widget Function({
+  required TextEditingController controller,
+  required bool expands,
+});
 
 final fieldFactories = <String, FieldFactory>{
   'TextField': ({required controller, required expands}) =>

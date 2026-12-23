@@ -51,8 +51,7 @@ void main() {
     GutterStyle gutterStyle = const GutterStyle(),
   }) async {
     final controller = CodeController(
-      text:
-          'int value1 = 1;\nint value2 = 2;\nint value3 = 3;\nint value4 = 4;\n',
+      text: 'int value1 = 1;\nint value2 = 2;\nint value3 = 3;\nint value4 = 4;\n',
     );
     addTearDown(controller.dispose);
     await tester.pumpWidget(

@@ -20,8 +20,13 @@ concurrency:
 permissions:
   contents: read
 
+# The dependency graph is resolved on Dart 3.14 / Flutter 3.50: zuraffa_ui
+# pulls zuraffa_flutter, whose `sdk: ^3.14.0` makes 3.13 unresolvable. Pin the
+# toolchain the repo is actually developed and measured on (see
+# .specify/chores/held-dependency-upgrades/assessment.md) so
+# `flutter pub get` resolves instead of failing version solving.
 env:
-  flutter_version: 3.47.5
+  flutter_version: 3.50.1
 
 jobs:
   build:
