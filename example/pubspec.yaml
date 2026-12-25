@@ -24,22 +24,3 @@ flutter:
   uses-material-design: true
   assets:
     - assets/settings/autoRefactoringSettings.json
-
-# Fleet dev policy: xml pinned to the latest release; sibling fleet
-# checkouts resolve not-yet-published constraints locally.
-# dependency_overrides are stripped on publish.
-# dependency_overrides live once at the workspace root.
-
-# Fleet dev policy: xml pinned to the latest release; sibling fleet
-# checkouts resolve not-yet-published constraints locally.
-# dependency_overrides are stripped on publish.
-dependency_overrides:
-  xml: 7.2.0
-
-
-
-
-
-
-
-
