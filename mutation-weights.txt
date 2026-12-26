@@ -62,7 +62,7 @@ lib/src/gutter/code_gutter/render_object.dart 181
 # mutant-line lib/src/gutter/code_gutter/render_object.dart 307 1
 # mutant-line lib/src/gutter/code_gutter/render_object.dart 313 2
 # mutant-line lib/src/gutter/code_gutter/render_object.dart 314 2
-# mutant-line lib/src/gutter/code_gutter/render_object.dart 315 1
+# mutant-line lib/src/gutter/code_gutter/render_object.dart 315 2
 # mutant-line lib/src/gutter/code_gutter/render_object.dart 316 3
 # mutant-line lib/src/gutter/code_gutter/render_object.dart 317 1
 # mutant-line lib/src/gutter/code_gutter/render_object.dart 318 1
