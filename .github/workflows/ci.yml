@@ -33,7 +33,13 @@ env:
 jobs:
   # The standardized flutter gate (analyze / format / manifest-check /
   # file-length-check / flutter test), supplied by arrrrny/zuraffa_ci
-  # v1.5.7, pinned to a full commit SHA. Callers must not fork this.
+  # current master (f15babd), pinned to a full commit SHA. Callers must not
+  # fork this. Pinned to master rather than the v1.5.7 commit SHA (b104cb46)
+  # because that SHA reproducibly startup-fails GitHub Actions (zero jobs —
+  # the caller never loads), while master's tip SHA loads and runs; the issue
+  # allows "current master". The local engine pin stays ^1.5.7 (see
+  # zci_engine.sh); this reusable workflow has the same analyze/test/
+  # manifest-check/file-length shape as v1.5.7.
   # manifest-profile: app — this repo carries committed dependency_overrides
   # by design (lockstep dev builds, stripped on publish); the engine's
   # ecosystem-flutter profile bans them, while `app` still runs every other
@@ -41,7 +47,7 @@ jobs:
   # overrides ban and the zorphy floor, which this repo is exempt from by
   # construction. manifest-check[app] is green over the whole repo.
   flutter:
-    uses: arrrrny/zuraffa_ci/.github/workflows/reusable-flutter.yml@b104cb46db9ba942a1c5b1728276f7532f0b2d0f
+    uses: arrrrny/zuraffa_ci/.github/workflows/reusable-flutter.yml@f15babd19b60d506f1f08adef6a8ebe8a5a3e703
     with:
       manifest-profile: app
       test-concurrency: 2
