@@ -36,6 +36,10 @@ import 'actions/undo.dart';
 import 'search_result_highlighted_builder.dart';
 import 'span_builder.dart';
 
+part 'code_controller/text_editing.dart';
+part 'code_controller/search_analysis.dart';
+part 'code_controller/lines_spans_keys.dart';
+
 /// Everything [CodeController.buildTextSpan] reads, in one value.
 ///
 /// A record rather than a class so the comparison is the language's own
@@ -504,86 +508,6 @@ class CodeController extends TextEditingController {
     notifyListeners();
   }
 
-  /// Registers every language [language] can embed under the name it names it.
-  ///
-  /// `highlight` looks an embedded sub-language up **by name** in the language
-  /// registry, so a mode that embeds one cannot find it unless that name is
-  /// registered. Without this, `_processSubLanguage` gives up and hands the
-  /// embedded fragment back as one plain node — markdown's `<b>html</b>`, dart's
-  /// doc comments, erb's Ruby, and every other embedding silently lose their
-  /// highlighting.
-  ///
-  /// The references live on child modes, not on the top one (markdown's
-  /// `Mode(begin: "<", end: ">", subLanguage: ["xml"])` is one of its
-  /// `contains`), so the tree is walked. The walk then follows the referenced
-  /// languages' own references — dart embeds markdown, whose mode embeds xml —
-  /// so a second-level embed is registered too; each name is handled once,
-  /// which bounds the walk over [subLanguages] even though some modes
-  /// reference each other in a cycle (xml and xquery include themselves).
-  /// Only the names this mode's graph reaches are registered, so setting a
-  /// language cannot make another language's embeddings worse, and a reference
-  /// outside [subLanguages] stays exactly as unhighlighted as it was before.
-  void _registerSubLanguages(Mode language) {
-    final references = <String>{};
-    _collectSubLanguageReferences(language, references, {});
-    if (references.isEmpty) {
-      return;
-    }
-
-    final pending = references.toList();
-    final handled = <String>{};
-    while (pending.isNotEmpty) {
-      final name = pending.removeLast();
-      if (!handled.add(name)) {
-        continue;
-      }
-
-      final subLanguage = subLanguages[name];
-      if (subLanguage == null) {
-        continue;
-      }
-
-      highlight.registerLanguage(name, subLanguage);
-      final nested = <String>{};
-      _collectSubLanguageReferences(subLanguage, nested, {});
-      pending.addAll(nested);
-    }
-  }
-
-  /// Gathers every sub-language name reachable from [mode], following
-  /// `contains`, `variants`, `starts` and `refs` the way the highlighter's
-  /// own compiler does, and skipping modes already [seen] so a self- or
-  /// cross-referencing mode cannot loop.
-  void _collectSubLanguageReferences(
-    Mode mode,
-    Set<String> into,
-    Set<Mode> seen,
-  ) {
-    if (!seen.add(mode)) {
-      return;
-    }
-
-    into.addAll(mode.subLanguage ?? const []);
-
-    for (final child in mode.contains ?? const <Mode?>[]) {
-      if (child != null) {
-        _collectSubLanguageReferences(child, into, seen);
-      }
-    }
-    for (final variant in mode.variants ?? const <Mode?>[]) {
-      if (variant != null) {
-        _collectSubLanguageReferences(variant, into, seen);
-      }
-    }
-    final starts = mode.starts;
-    if (starts != null) {
-      _collectSubLanguageReferences(starts, into, seen);
-    }
-    for (final ref in mode.refs?.values ?? const <Mode>[]) {
-      _collectSubLanguageReferences(ref, into, seen);
-    }
-  }
-
   /// Sets a specific cursor position in the text
   void setCursor(int offset) {
     selection = TextSelection.collapsed(offset: offset);
@@ -606,32 +530,6 @@ class CodeController extends TextEditingController {
   /// Remove the selected text
   void removeSelection() {
     _replaceRange(selection.start, selection.end, '');
-  }
-
-  /// Replaces `[start, end)` by [str] and moves the caret to the end of what
-  /// was written — but only when the text write was actually accepted.
-  ///
-  /// A read-only position refuses the text write, and a refused write must
-  /// leave the caret where it was. Writing the selection after a rejected text
-  /// write walks the caret one offset into the region the user may not edit
-  /// (#147), which is how a refused `Enter` used to drift the caret.
-  void _replaceRange(int start, int end, String str) {
-    final sel = selection;
-    final textBefore = text;
-    final newText = text.replaceRange(start, end, str);
-
-    text = newText;
-    if (text == textBefore) {
-      // The write was refused by the read-only gate in `set value`, so the
-      // caret must not move either.
-      return;
-    }
-
-    final len = str.length;
-    selection = sel.copyWith(
-      baseOffset: start + len,
-      extentOffset: start + len,
-    );
   }
 
   /// Remove the selection or last char if the selection is empty
@@ -667,26 +565,6 @@ class CodeController extends TextEditingController {
 
   bool get hasActiveComposition {
     return _hasActiveComposing(value.composing);
-  }
-
-  KeyEventResult _onKeyDownRepeat(KeyEvent event) {
-    if (event.isCtrlF(HardwareKeyboard.instance.logicalKeysPressed)) {
-      showSearch();
-      return KeyEventResult.handled;
-    }
-
-    if (popupController.shouldShow) {
-      if (event.logicalKey == LogicalKeyboardKey.arrowUp) {
-        popupController.scrollByArrow(ScrollDirection.up);
-        return KeyEventResult.handled;
-      }
-      if (event.logicalKey == LogicalKeyboardKey.arrowDown) {
-        popupController.scrollByArrow(ScrollDirection.down);
-        return KeyEventResult.handled;
-      }
-    }
-
-    return KeyEventResult.ignored; // The framework will handle.
   }
 
   void onEnterKeyAction() {
@@ -810,76 +688,6 @@ class CodeController extends TextEditingController {
     // truncated from the previous document is superseded by it.
     _selectionHiddenByFold = null;
     super.value = TextEditingValue(text: _code.visibleText);
-  }
-
-  int? _insertedLoc(String a, String b) {
-    final sel = selection;
-
-    if (a.length + 1 != b.length || sel.start != sel.end || sel.start == -1) {
-      return null;
-    }
-
-    return sel.start;
-  }
-
-  /// [newValue] as the platform would deliver it, rewritten so that a plain
-  /// one-character keystroke replaces the character after the caret instead of
-  /// inserting in front of it, or null when [newValue] is not such a keystroke.
-  ///
-  /// The rewrite is scoped to a keystroke the platform applied at the caret:
-  /// [_insertedLoc] states that the text grew by exactly one at a collapsed
-  /// caret, and [newValue]'s own selection has to have landed one past that
-  /// insertion. Anything else — a deletion, a paste, a selection, a line
-  /// break, an edit a code modifier transformed, or a caret at the end of the
-  /// text — falls through to the ordinary insert.
-  TextEditingValue? _overtypedValue(TextEditingValue newValue) {
-    final loc = _insertedLoc(text, newValue.text);
-    if (loc == null || loc >= text.length || newValue.text[loc] == '\n') {
-      return null;
-    }
-
-    final newSelection = newValue.selection;
-    if (!newSelection.isCollapsed || newSelection.start != loc + 1) {
-      return null;
-    }
-
-    // A character outside the BMP spans two code units: replacing only the
-    // lead surrogate would strand the trailing half in the document, so the
-    // whole pair is consumed either way.
-    final unit = text.codeUnitAt(loc);
-    final end = unit >= 0xD800 && unit <= 0xDBFF && loc + 1 < text.length
-        ? loc + 2
-        : loc + 1;
-
-    return TextEditingValue(
-      text: text.replaceRange(loc, end, newValue.text[loc]),
-      selection: TextSelection.collapsed(offset: loc + 1),
-    );
-  }
-
-  /// The offset of the character a single-character deletion removed from [a],
-  /// or null when [b] was not produced by exactly that.
-  ///
-  /// The mirror of [_insertedLoc]: there the text grew by one and the caret sat
-  /// after the inserted character; here it shrank by one and the caret sits
-  /// where the removed character had been. [newSel] is the selection of the
-  /// value being assigned, because the field's own [selection] still reports the
-  /// pre-deletion caret at this point.
-  int? _deletedLoc(String a, String b, TextSelection newSel) {
-    if (a.length != b.length + 1 || !newSel.isCollapsed) {
-      return null;
-    }
-
-    final deleted = newSel.start;
-    if (deleted < 0 || deleted >= a.length) {
-      return null;
-    }
-
-    if (a.substring(0, deleted) + a.substring(deleted + 1) != b) {
-      return null;
-    }
-
-    return deleted;
   }
 
   @override
@@ -1136,78 +944,6 @@ class CodeController extends TextEditingController {
     }
   }
 
-  bool _anySelectedLineUncommented() {
-    return _anySelectedLine((line) {
-      final commentTypes =
-          SingleLineComments.byMode[language] ?? const <String>[];
-      for (final commentType in commentTypes) {
-        if (line.trimLeft().startsWith(commentType) ||
-            line.hasOnlyWhitespaces()) {
-          return false;
-        }
-      }
-      return true;
-    });
-  }
-
-  /// Whether any of the selected lines meets the condition in the callback.
-  bool _anySelectedLine(bool Function(String line) callback) {
-    if (selection.start == -1 || selection.end == -1) {
-      return false;
-    }
-
-    final selectedLinesRange = getSelectedLineRange();
-
-    for (int i = selectedLinesRange.start; i < selectedLinesRange.end; i++) {
-      final currentLineMatchesCondition = callback(_code.lines.lines[i].text);
-      if (currentLineMatchesCondition) {
-        return true;
-      }
-    }
-
-    return false;
-  }
-
-  void _commentOutSelectedLines() {
-    final sequence = SingleLineComments.byMode[language]?.first;
-    if (sequence == null) {
-      return;
-    }
-
-    modifySelectedLines((line) {
-      if (line.hasOnlyWhitespaces()) {
-        return line;
-      }
-
-      return line.replaceRange(0, 0, '$sequence ');
-    });
-  }
-
-  void _uncommentSelectedLines() {
-    modifySelectedLines((line) {
-      if (line.hasOnlyWhitespaces()) {
-        return line;
-      }
-
-      for (final sequence
-          in SingleLineComments.byMode[language] ?? <String>[]) {
-        // If there is a space after a sequence
-        // we should remove it with the sequence.
-        if (line.trim().startsWith('$sequence ')) {
-          return line.replaceFirst('$sequence ', '');
-        }
-        // If there is no space after a sequence
-        // we should remove the sequence.
-        if (line.trim().startsWith(sequence)) {
-          return line.replaceFirst(sequence, '');
-        }
-      }
-
-      // If line is not commented just return it.
-      return line;
-    });
-  }
-
   /// Filters the lines that have at least one character selected.
   ///
   /// IMPORTANT: this method also changes the selection to be:
@@ -1301,50 +1037,6 @@ class CodeController extends TextEditingController {
 
   Code get code => _code;
 
-  CodeEditResult? _getEditResultNotBreakingReadOnly(TextEditingValue newValue) {
-    if (readOnly) {
-      return null;
-    }
-
-    final editResult = _code.getEditResult(value.selection, newValue);
-    if (!_code.isReadOnlyInLineRange(editResult.linesChanged)) {
-      return editResult;
-    }
-
-    return null;
-  }
-
-  void _updateCodeIfChanged(String text, {TextRange? changedOldLines}) {
-    if (text != _code.text) {
-      _updateCode(text, changedOldLines: changedOldLines);
-    }
-  }
-
-  void _updateCode(String text, {TextRange? changedOldLines}) {
-    final newCode = _createCode(text);
-    _code = newCode.foldedAs(_code, changedOldLines: changedOldLines);
-  }
-
-  Code _createCode(String text) {
-    return Code(
-      text: text,
-      language: language,
-      highlighted: _highlightEnabled
-          ? highlight.parse(text, language: _languageId)
-          : null,
-      namedSectionParser: namedSectionParser,
-      readOnlySectionNames: _readOnlySectionNames,
-      visibleSectionNames: _visibleSectionNames,
-    );
-  }
-
-  String _replaceTabsWithSpacesIfNeeded(String text) {
-    if (modifiers.contains(const TabModifier())) {
-      return text.replaceAll('\t', ' ' * params.tabSpaces);
-    }
-    return text;
-  }
-
   /// Shows or hides the suggestion popup for the text under the caret.
   ///
   /// A registered [customAutocompleteTriggers] entry whose [trigger] appears on
@@ -1383,50 +1075,6 @@ class CodeController extends TextEditingController {
     _showSuggestionsOrHide(
       (await autocompleter.getSuggestions(prefix)).toList(growable: false),
     );
-  }
-
-  void _showSuggestionsOrHide(List<String> suggestions) {
-    if (suggestions.isNotEmpty) {
-      popupController.show(suggestions);
-    } else {
-      popupController.hide();
-    }
-  }
-
-  /// The custom trigger armed at the caret, and where the prefix it was handed
-  /// starts in [text].
-  ///
-  /// The scan covers the caret's own line only, and takes the **last**
-  /// occurrence of [CustomAutocompleteTrigger.trigger] in it. Both halves matter:
-  /// the last occurrence is what makes the prefix mean "the text typed after the
-  /// trigger" rather than "everything since it was first typed", and the line
-  /// bound is what keeps a prefix from swallowing the lines below a trigger typed
-  /// long ago. First registered trigger wins.
-  ({CustomAutocompleteTrigger trigger, int prefixStart})?
-  _armedCustomTrigger() {
-    final caret = selection.start;
-    if (caret < 0) {
-      // The field's first value round-trip carries a caret of -1.
-      return null;
-    }
-
-    // `caret - 1` is -1 at the start of the document, and `lastIndexOf`
-    // refuses that, so the line start is 0 rather than a scan back from it.
-    final lineStart = caret == 0 ? 0 : text.lastIndexOf('\n', caret - 1) + 1;
-    final lineBeforeCaret = text.substring(lineStart, caret);
-    for (final trigger in customAutocompleteTriggers) {
-      final prefixStart = lineBeforeCaret.lastIndexOf(trigger.trigger);
-      if (prefixStart < 0) {
-        continue;
-      }
-
-      return (
-        trigger: trigger,
-        prefixStart: lineStart + prefixStart + trigger.trigger.length,
-      );
-    }
-
-    return null;
   }
 
   void foldAt(int line) {
@@ -1480,31 +1128,6 @@ class CodeController extends TextEditingController {
     _updateCode(_code.text);
 
     super.value = _getValueWithCode(_code);
-  }
-
-  /// The value with [newCode] preserving the current selection.
-  ///
-  /// The selection lives in the visible text, so a fold that hides the range
-  /// the selection sits in truncates it to the fold marker — and the visible
-  /// text alone cannot say what was truncated. Keeping the lifted selection
-  /// alongside it makes folding and unfolding inverse operations on the
-  /// selection, which is what routing both through here promises.
-  TextEditingValue _getValueWithCode(Code newCode) {
-    final fullSelection =
-        _selectionHiddenByFold ??
-        _code.hiddenRanges.recoverSelection(value.selection);
-    final cutSelection = newCode.hiddenRanges.cutSelection(fullSelection);
-
-    // The fold lost part of the selection exactly when lifting the truncated
-    // selection back through the new ranges does not return it. Anything
-    // else — a selection the fold left alone, or one the field has since
-    // moved — is not remembered.
-    _selectionHiddenByFold =
-        newCode.hiddenRanges.recoverSelection(cutSelection) == fullSelection
-        ? null
-        : fullSelection;
-
-    return TextEditingValue(text: newCode.visibleText, selection: cutSelection);
   }
 
   void foldCommentAtLineZero() {
@@ -1618,41 +1241,9 @@ class CodeController extends TextEditingController {
     return lastTextSpan = span;
   }
 
-  TextSpan _createTextSpan({
-    required BuildContext context,
-    TextStyle? style,
-    bool withFoldEllipsis = true,
-  }) {
-    // Return parsing
-    if (_language != null) {
-      return SpanBuilder(
-        code: _code,
-        theme: _getTheme(context),
-        rootStyle: style,
-        withFoldEllipsis: withFoldEllipsis,
-      ).build();
-    }
-
-    return TextSpan(text: text, style: style);
-  }
-
-  CodeThemeData _getTheme(BuildContext context) {
-    return CodeTheme.of(context) ?? CodeThemeData();
-  }
-
   void dismiss() {
     _dismissSuggestions();
     _dismissSearch();
-  }
-
-  void _dismissSuggestions() {
-    if (popupController.enabled) {
-      popupController.hide();
-    }
-  }
-
-  void _dismissSearch() {
-    searchController.hideSearch(returnFocusToCodeField: true);
   }
 
   void showSearch() {
