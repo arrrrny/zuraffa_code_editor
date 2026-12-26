@@ -248,10 +248,9 @@ class CodeGutterRenderObject extends RenderBox {
   /// height of a line of the code: the numbers and the code share one grid.
   double get rowHeight => _rowHeight;
 
-  /// The height of a row of the gutter.
-  ///
-  /// The row height is the height of a line of the numbers, which is the
-  /// height of a line of the code: the numbers and the code share one grid.
+  /// The measured row height: the height of a line of the numbers, which is
+  /// the height of a line of the code (the numbers and the code share one
+  /// grid).
   double get _rowHeight {
     _numberPainter.text = TextSpan(text: '0', style: _numberStyle);
     _numberPainter.layout();
