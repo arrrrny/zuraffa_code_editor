@@ -25,6 +25,9 @@
     <file>lib/src/code/code/helpers.dart</file>
     <file>lib/src/code_field/code_field_re/state.dart</file>
     <file>lib/src/code_field/code_field_re/controller_action.dart</file>
+    <file>lib/src/code_field/code_controller/text_editing.dart</file>
+    <file>lib/src/code_field/code_controller/search_analysis.dart</file>
+    <file>lib/src/code_field/code_controller/lines_spans_keys.dart</file>
     <file>lib/src/gutter/code_gutter/render_object.dart</file>
   </files>
   <commands>
@@ -37,6 +40,9 @@
     <command group="test" expected-return="0" timeout="600">flutter test --concurrency=2 test/src/code test/src/hidden_ranges test/src/folding</command>
     <!-- code_field_re split into parts (issue #181); covered by the re-editor suite. -->
     <command group="test" expected-return="0" timeout="300">flutter test --concurrency=2 test/src/code_field/code_field_re_test.dart test/src/code_field/code_field_re_folding_test.dart test/src/code_field/code_field_re_search_test.dart test/src/code_field/code_field_re_interaction_test.dart test/src/code_field/code_field_re_autocomplete_test.dart test/src/code_field/code_field_re_large_document_test.dart test/src/code_field/code_field_re_desktop_shortcuts_test.dart</command>
+    <!-- code_controller split into private-extension parts (issue #178); the
+         moved private helpers are covered by the controller suites. -->
+    <command group="test" expected-return="0" timeout="600">flutter test --concurrency=2 test/src/search/code_controller_test.dart test/src/code_field/code_controller_analyzer_test.dart test/src/code_field/code_controller_comment_uncomment_test.dart test/src/code_field/code_controller_editing_api_test.dart test/src/code_field/code_controller_enter_key_search_test.dart test/src/code_field/code_controller_fold_blocks_test.dart test/src/code_field/code_controller_folding_test.dart test/src/code_field/code_controller_folding_editing_test.dart test/src/code_field/code_controller_hidden_ranges_test.dart test/src/code_field/code_controller_highlight_test.dart test/src/code_field/code_controller_ime_composition_test.dart test/src/code_field/code_controller_indent_selection_test.dart test/src/code_field/code_controller_language_id_test.dart test/src/code_field/code_controller_outdent_lines_test.dart test/src/code_field/code_controller_outdent_selection_test.dart test/src/code_field/code_controller_outdent_short_line_test.dart test/src/code_field/code_controller_paste_hidden_test.dart test/src/code_field/code_controller_pattern_map_test.dart test/src/code_field/code_controller_readonly_test.dart test/src/code_field/code_controller_readonly_caret_test.dart test/src/code_field/code_controller_readonly_field_test.dart test/src/code_field/code_controller_readonly_sections_test.dart test/src/code_field/code_controller_set_value_test.dart test/src/code_field/code_controller_shortcut_test.dart test/src/code_field/code_controller_tab_test.dart test/src/code_field/code_controller_visible_sections_test.dart test/src/code_field/build_text_span_cache_test.dart</command>
     <command group="test" expected-return="0" timeout="300">flutter test --concurrency=2 test/src/gutter/</command>
   </commands>
   <!-- failure="100": the tool itself fails the run below a 100% kill rate. -->
