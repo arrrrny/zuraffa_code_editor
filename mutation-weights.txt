@@ -1,6 +1,7 @@
 # Mutant-mass weights for zmutation_gate
 # <repo-relative path> <mutant count>
 lib/src/analyzer/dartpad_analyzer.dart 11
+lib/src/code/code/helpers.dart 80
 lib/src/code_field/code_field_re/controller_action.dart 1
 lib/src/code_field/code_field_re/state.dart 121
 lib/src/gutter/code_gutter/render_object.dart 181

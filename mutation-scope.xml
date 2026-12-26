@@ -22,6 +22,7 @@
 <mutations version="1.2">
   <files>
     <file>lib/src/analyzer/dartpad_analyzer.dart</file>
+    <file>lib/src/code/code/helpers.dart</file>
     <file>lib/src/code_field/code_field_re/state.dart</file>
     <file>lib/src/code_field/code_field_re/controller_action.dart</file>
     <file>lib/src/gutter/code_gutter/render_object.dart</file>
@@ -30,6 +31,10 @@
     <!-- `--concurrency=2` keeps one suite's share of the shared host small
          (forklift#176); the timeout bounds one mutant's run. -->
     <command group="test" expected-return="0" timeout="300">flutter test --concurrency=2 test/src/analyzer/dartpad_analyzer_test.dart</command>
+    <!-- The code.dart split introduced helpers.dart as a part of code.dart;
+         its mutants are killed by the code/hidden_ranges/folding suites,
+         which run after the cheap analyzer suite in the ladder. -->
+    <command group="test" expected-return="0" timeout="600">flutter test --concurrency=2 test/src/code test/src/hidden_ranges test/src/folding</command>
     <!-- code_field_re split into parts (issue #181); covered by the re-editor suite. -->
     <command group="test" expected-return="0" timeout="300">flutter test --concurrency=2 test/src/code_field/code_field_re_test.dart test/src/code_field/code_field_re_folding_test.dart test/src/code_field/code_field_re_search_test.dart test/src/code_field/code_field_re_interaction_test.dart test/src/code_field/code_field_re_autocomplete_test.dart test/src/code_field/code_field_re_large_document_test.dart test/src/code_field/code_field_re_desktop_shortcuts_test.dart</command>
     <command group="test" expected-return="0" timeout="300">flutter test --concurrency=2 test/src/gutter/</command>
