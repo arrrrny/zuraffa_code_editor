@@ -34,11 +34,11 @@ jobs:
   # The standardized flutter gate (analyze / format / manifest-check /
   # file-length-check / flutter test), supplied by arrrrny/zuraffa_ci
   # v1.5.7 (b104cb46), pinned to a full commit SHA — the issue's intended
-  # pin, and the revision whose reusable-flutter.yml passes this repo locally
-  # (analyze incl. the 600-LOC file-length check). master tip f15babd was
-  # tested but master's reusable workflow carries a stricter file-length check
-  # that flags a repo file >600 LOC, so master is not a clean pin for this
-  # repo. Callers must not fork this.
+  # pin, and the revision whose reusable-flutter.yml passes this repo locally.
+  # This pin declares no max-file-lines input, so no file-length cap is wired
+  # through this call (honoring one would flag the repo's file >600 LOC).
+  # master tip f15babd carries a stricter file-length check and is not a
+  # clean pin for this repo either. Callers must not fork this.
   # manifest-profile: app — this repo carries committed dependency_overrides
   # by design (lockstep dev builds, stripped on publish); the engine's
   # ecosystem-flutter profile bans them, while `app` still runs every other
@@ -50,7 +50,6 @@ jobs:
     with:
       manifest-profile: app
       test-concurrency: 2
-      max-file-lines: 600
 
   # Repo-specific: the 100% coverage gate with its ratchet, the API golden
   # check, and the coverage upload. The analyze/format/test steps these used
@@ -123,11 +122,21 @@ jobs:
           # Mechanical ratchet: fail a PR that lowers the gate below the base
           # branch's value. GITHUB_BASE_REF is empty on push events, where
           # there is nothing to compare against. Both sides are read with the
-          # same grep, first match = the gate invocation line above.
+          # same grep, first match = the gate invocation line above. On a
+          # workflow-rename PR the base has no ci.yml yet — fall back to
+          # dart.yaml so the ratchet still compares.
           this_min="$(grep -m1 -oE 'min [0-9.]+' .github/workflows/ci.yml | cut -d' ' -f2)"
           if [ -n "$GITHUB_BASE_REF" ]; then
             git fetch --quiet origin "$GITHUB_BASE_REF"
-            base_min="$(git show "origin/$GITHUB_BASE_REF:.github/workflows/ci.yml" 2>/dev/null | grep -m1 -oE 'min [0-9.]+' | cut -d' ' -f2)" || true
+            # Read the base workflow's gate value: ci.yml, falling back to
+            # dart.yaml on a workflow-rename PR (base has no ci.yml yet).
+            # Keyed on an empty value, not exit status — a missing file leaves
+            # the pipeline's last stage (cut) at 0, so an `||` fallback would
+            # never fire and the ratchet would silently skip.
+            base_min="$(git show "origin/$GITHUB_BASE_REF:.github/workflows/ci.yml" 2>/dev/null | grep -m1 -oE 'min [0-9.]+' | cut -d' ' -f2)"
+            if [ -z "$base_min" ]; then
+              base_min="$(git show "origin/$GITHUB_BASE_REF:.github/workflows/dart.yaml" 2>/dev/null | grep -m1 -oE 'min [0-9.]+' | cut -d' ' -f2)"
+            fi
             if [ -n "$base_min" ] && ! awk -v a="$this_min" -v b="$base_min" 'BEGIN { exit !(a + 0 >= b + 0) }'; then
               echo "::error::coverage gate lowered: --min $this_min < --min $base_min (base $GITHUB_BASE_REF)"
               exit 1
