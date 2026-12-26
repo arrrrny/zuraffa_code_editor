@@ -71,7 +71,9 @@ jobs:
           echo "// Helper file to make coverage work for all dart files\n" > $file
           echo "// ignore_for_file: unused_import, directives_ordering" >> $file
 
-          find lib ! -name '*_web.dart' -name '*dart' | \
+          find lib ! -name '*_web.dart' -name '*dart' | while IFS= read -r f; do
+            grep -qE '^[[:space:]]*part of' "$f" || printf '%s\n' "$f"
+          done | \
             cut -c4- | \
             awk -v package=$1 '{printf "import '\''package:zuraffa_code_editor%s%s'\'';\n", package, $1}' >> $file
           echo "void main(){}" >> $file
