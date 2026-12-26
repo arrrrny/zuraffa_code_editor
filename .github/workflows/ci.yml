@@ -1,4 +1,4 @@
-name: Dart-CI-Pipeline
+name: CI
 
 on:
   push:
@@ -25,11 +25,36 @@ permissions:
 # toolchain the repo is actually developed and measured on (see
 # .specify/chores/held-dependency-upgrades/assessment.md) so
 # `flutter pub get` resolves instead of failing version solving.
+# The reusable flutter gate below runs on the workflow's own stable channel;
+# the repo-specific jobs below pin 3.50.1 for the resolution-sensitive steps.
 env:
   flutter_version: 3.50.1
 
 jobs:
-  build:
+  # The standardized flutter gate (analyze / format / manifest-check /
+  # file-length-check / flutter test), supplied by arrrrny/zuraffa_ci
+  # v1.5.7 (b104cb46), pinned to a full commit SHA — the issue's intended
+  # pin, and the revision whose reusable-flutter.yml passes this repo locally.
+  # This pin declares no max-file-lines input, so no file-length cap is wired
+  # through this call (honoring one would flag the repo's file >600 LOC).
+  # master tip f15babd carries a stricter file-length check and is not a
+  # clean pin for this repo either. Callers must not fork this.
+  # manifest-profile: app — this repo carries committed dependency_overrides
+  # by design (lockstep dev builds, stripped on publish); the engine's
+  # ecosystem-flutter profile bans them, while `app` still runs every other
+  # rule (source guards, lockstep/header, registry law) and exempts only the
+  # overrides ban and the zorphy floor, which this repo is exempt from by
+  # construction. manifest-check[app] is green over the whole repo.
+  flutter:
+    uses: arrrrny/zuraffa_ci/.github/workflows/reusable-flutter.yml@b104cb46db9ba942a1c5b1728276f7532f0b2d0f
+    with:
+      manifest-profile: app
+      test-concurrency: 2
+
+  # Repo-specific: the 100% coverage gate with its ratchet, the API golden
+  # check, and the coverage upload. The analyze/format/test steps these used
+  # to own now live in the reusable `flutter` job above.
+  coverage:
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -56,14 +81,8 @@ jobs:
 
       - run: flutter pub outdated
 
-      - name: Analyze
-        run: dart analyze --fatal-infos
-
       - name: API golden
         run: bash scripts/check_api.sh
-
-      - name: Format
-        run: dart format --output=none --set-exit-if-changed .
 
       - name: Create helper file for coverage results
         run: |
@@ -103,29 +122,26 @@ jobs:
           # Mechanical ratchet: fail a PR that lowers the gate below the base
           # branch's value. GITHUB_BASE_REF is empty on push events, where
           # there is nothing to compare against. Both sides are read with the
-          # same grep, first match = the gate invocation line above.
-          this_min="$(grep -m1 -oE 'min [0-9.]+' .github/workflows/dart.yaml | cut -d' ' -f2)"
+          # same grep, first match = the gate invocation line above. On a
+          # workflow-rename PR the base has no ci.yml yet — fall back to
+          # dart.yaml so the ratchet still compares.
+          this_min="$(grep -m1 -oE 'min [0-9.]+' .github/workflows/ci.yml | cut -d' ' -f2)"
           if [ -n "$GITHUB_BASE_REF" ]; then
             git fetch --quiet origin "$GITHUB_BASE_REF"
-            base_min="$(git show "origin/$GITHUB_BASE_REF:.github/workflows/dart.yaml" 2>/dev/null | grep -m1 -oE 'min [0-9.]+' | cut -d' ' -f2)" || true
+            # Read the base workflow's gate value: ci.yml, falling back to
+            # dart.yaml on a workflow-rename PR (base has no ci.yml yet).
+            # Keyed on an empty value, not exit status — a missing file leaves
+            # the pipeline's last stage (cut) at 0, so an `||` fallback would
+            # never fire and the ratchet would silently skip.
+            base_min="$(git show "origin/$GITHUB_BASE_REF:.github/workflows/ci.yml" 2>/dev/null | grep -m1 -oE 'min [0-9.]+' | cut -d' ' -f2)"
+            if [ -z "$base_min" ]; then
+              base_min="$(git show "origin/$GITHUB_BASE_REF:.github/workflows/dart.yaml" 2>/dev/null | grep -m1 -oE 'min [0-9.]+' | cut -d' ' -f2)"
+            fi
             if [ -n "$base_min" ] && ! awk -v a="$this_min" -v b="$base_min" 'BEGIN { exit !(a + 0 >= b + 0) }'; then
               echo "::error::coverage gate lowered: --min $this_min < --min $base_min (base $GITHUB_BASE_REF)"
               exit 1
             fi
           fi
-
-      # As we don't use file generation, it's fine to include everything.
-      # - name: Install lcov
-      #   run: sudo apt-get install -y lcov
-      #
-      # - name: Remove generated files from coverage results
-      #   run: |
-      #     lcov --remove coverage/lcov.info \
-      #     'lib/*/*freezed.dart' \
-      #     'lib/*/*.g.dart' \
-      #     'lib/*/*.part.dart' \
-      #     'lib/generated/*.dart' \
-      #     'lib/generated/*/*.dart' -o coverage/lcov.info
 
       # The gate reports a number; this keeps the data behind it, so a
       # failing run can be read for which lines, not just how many.
@@ -145,7 +161,7 @@ jobs:
 
   # The 100% mutation gate over `mutation-scope.xml`. Its own job: the sweep
   # runs the test command once per mutant, so it must not sit in the coverage
-  # job's 30-minute budget.
+  # job's 30-minute budget. Unchanged from the former dart.yaml `mutation` job.
   mutation:
     runs-on: ubuntu-latest
     timeout-minutes: 30
