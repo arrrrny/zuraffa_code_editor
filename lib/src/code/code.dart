@@ -325,7 +325,7 @@ class Code {
     // because of `backspace` or `delete`, return unchanged text.
     if (oldSelection.isCollapsed &&
         visibleAfter.text.length == visibleText.length - 1 &&
-        foldableBlocks.any(
+        foldedBlocks.any(
           (block) =>
               block.lastLine >= firstChangedLine &&
               block.lastLine < lastChangedLine,

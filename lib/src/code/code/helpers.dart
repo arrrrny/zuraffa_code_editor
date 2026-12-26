@@ -278,12 +278,6 @@ TextSelection _clampSelection(TextSelection selection, int textLength) {
   );
 }
 
-/// Folds this code at the same blocks as the [oldCode] is.
-/// Re-folds [oldCode]'s blocks in this code.
-///
-/// [changedOldLines] is the range of lines the edit that produced this code
-/// replaced in [oldCode], when the caller knows it. See
-/// [FoldableBlockMatcher.changedOldLines].
 Code _copyWithFolding(
   Code code, {
   required Set<FoldableBlock> foldedBlocks,
