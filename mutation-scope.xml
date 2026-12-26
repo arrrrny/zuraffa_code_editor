@@ -22,12 +22,16 @@
 <mutations version="1.2">
   <files>
     <file>lib/src/analyzer/dartpad_analyzer.dart</file>
+    <file>lib/src/code_field/code_field_re/state.dart</file>
+    <file>lib/src/code_field/code_field_re/controller_action.dart</file>
     <file>lib/src/gutter/code_gutter/render_object.dart</file>
   </files>
   <commands>
     <!-- `--concurrency=2` keeps one suite's share of the shared host small
          (forklift#176); the timeout bounds one mutant's run. -->
     <command group="test" expected-return="0" timeout="300">flutter test --concurrency=2 test/src/analyzer/dartpad_analyzer_test.dart</command>
+    <!-- code_field_re split into parts (issue #181); covered by the re-editor suite. -->
+    <command group="test" expected-return="0" timeout="300">flutter test --concurrency=2 test/src/code_field/code_field_re_test.dart test/src/code_field/code_field_re_folding_test.dart test/src/code_field/code_field_re_search_test.dart test/src/code_field/code_field_re_interaction_test.dart test/src/code_field/code_field_re_autocomplete_test.dart test/src/code_field/code_field_re_large_document_test.dart test/src/code_field/code_field_re_desktop_shortcuts_test.dart</command>
     <command group="test" expected-return="0" timeout="300">flutter test --concurrency=2 test/src/gutter/</command>
   </commands>
   <!-- failure="100": the tool itself fails the run below a 100% kill rate. -->
