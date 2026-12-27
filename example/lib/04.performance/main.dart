@@ -110,7 +110,9 @@ class _CodeEditorState extends State<CodeEditor> {
       expands: _expands,
     );
 
-    return _expands ? field : SingleChildScrollView(child: field);
+    // The reEditor renderer needs a bounded viewport; a bare
+    // SingleChildScrollView gives it infinity and its gutter asserts.
+    return _expands ? field : SizedBox(height: 600, child: field);
   }
 
   String _getName() {
