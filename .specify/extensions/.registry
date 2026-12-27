@@ -18,75 +18,7 @@
         ]
       },
       "registered_skills": [],
-      "installed_at": "2026-10-09T16:30:40.526357+00:00"
-    },
-    "git": {
-      "version": "1.0.0",
-      "source": "local",
-      "manifest_hash": "sha256:89711dec9716473fba4afc54f7224bcb28ebd3c55fb5aaa30df854ab02b07a75",
-      "enabled": true,
-      "priority": 10,
-      "registered_commands": {
-        "kimi": [
-          "speckit.git.feature",
-          "speckit.git.validate",
-          "speckit.git.remote",
-          "speckit.git.initialize",
-          "speckit.git.commit"
-        ]
-      },
-      "registered_skills": [],
-      "installed_at": "2026-10-09T16:30:40.882979+00:00"
-    },
-    "gh-triage": {
-      "version": "1.2.0",
-      "source": "local",
-      "manifest_hash": "sha256:e4ee0f349a9c6f52a352717eae2556374a357aad7b85f7317f2c3aba86d3ade2",
-      "enabled": true,
-      "priority": 10,
-      "registered_commands": {
-        "kimi": [
-          "speckit.gh-triage.triage",
-          "speckit.gh-triage.feature"
-        ]
-      },
-      "registered_skills": [],
-      "installed_at": "2026-10-09T16:30:41.246049+00:00"
-    },
-    "gym": {
-      "version": "1.0.0",
-      "source": "local",
-      "manifest_hash": "sha256:d25a2852cc2fc7fa396412cf83c19e271668fc8a351c20dbf87d6eec8c211743",
-      "enabled": true,
-      "priority": 10,
-      "registered_commands": {
-        "kimi": [
-          "speckit.gym.init",
-          "speckit.gym.run",
-          "speckit.gym.warmup",
-          "speckit.gym.gate",
-          "speckit.gym.drop"
-        ]
-      },
-      "registered_skills": [],
-      "installed_at": "2026-10-09T16:30:41.622856+00:00"
-    },
-    "tdd": {
-      "version": "1.1.2",
-      "source": "local",
-      "manifest_hash": "sha256:39534941d021fbaec6e9bd6a7df182d6751ac807deb907f599850abdba3a5e74",
-      "enabled": true,
-      "priority": 10,
-      "registered_commands": {
-        "kimi": [
-          "speckit.tdd.setup",
-          "speckit.tdd.plan",
-          "speckit.tdd.run",
-          "speckit.tdd.verify"
-        ]
-      },
-      "registered_skills": [],
-      "installed_at": "2026-10-09T16:30:42.023820+00:00"
+      "installed_at": "2026-12-27T10:40:24.148085+00:00"
     },
     "chore": {
       "version": "1.0.0",
@@ -104,7 +36,43 @@
         ]
       },
       "registered_skills": [],
-      "installed_at": "2026-10-09T16:30:42.440563+00:00"
+      "installed_at": "2026-12-27T10:40:24.984216+00:00"
+    },
+    "tdd": {
+      "version": "2.0.2",
+      "source": "local",
+      "manifest_hash": "sha256:3b5d13d439c05ec2b809a7ccb951bc939c3fbea2994b77c0c3a81c07dc1ebe35",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "kimi": [
+          "speckit.tdd.setup",
+          "speckit.tdd.plan",
+          "speckit.tdd.run",
+          "speckit.tdd.verify"
+        ]
+      },
+      "registered_skills": [],
+      "installed_at": "2026-12-27T10:40:25.809769+00:00"
+    },
+    "workaround": {
+      "version": "1.0.0",
+      "source": "local",
+      "manifest_hash": "sha256:3049a363bab2d1883df9cc9e6cc857e1f504227a412ac0e8ad616f6f7003c2ae",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "kimi": [
+          "speckit.workaround.record",
+          "speckit.workaround.list",
+          "speckit.workaround.assess",
+          "speckit.workaround.revert",
+          "speckit.workaround.verify",
+          "speckit.workaround.pr"
+        ]
+      },
+      "registered_skills": [],
+      "installed_at": "2026-12-27T10:40:26.651941+00:00"
     }
   }
 }
