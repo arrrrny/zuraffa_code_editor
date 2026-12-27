@@ -1059,7 +1059,7 @@ class CodeController extends TextEditingController {
             text.substring(armedTrigger.prefixStart, selection.start),
           ),
         );
-      } catch (_) {
+      } on Exception {
         // A misbehaving host callback must not crash the editor.
       }
       _showSuggestionsOrHide(suggestions);

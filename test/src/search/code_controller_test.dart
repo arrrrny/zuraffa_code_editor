@@ -154,4 +154,61 @@ void main() {
       await testInsertion(wt, '[', insertedEnd: ']');
     });
   });
+
+  // Issue #195: `generateSuggestions` used a bare `catch (_)` that swallowed
+  // Error subtypes from a custom autocomplete trigger. Exceptions are still
+  // caught (a misbehaving callback must not crash the editor); Errors must
+  // propagate to the host.
+  group(
+    'CodeController custom autocomplete trigger error handling (issue #195)',
+    () {
+      testWidgets('custom trigger Exception is caught and the popup hides', (
+        wt,
+      ) async {
+        final controller = await pumpController(wt, ' >> ');
+        controller.value = TextEditingValue(
+          text: ' >> ',
+          selection: TextSelection.collapsed(offset: 4),
+        );
+        var calls = 0;
+        controller.customAutocompleteTriggers = [
+          CustomAutocompleteTrigger(
+            trigger: ' >> ',
+            getSuggestions: (prefix) async {
+              calls++;
+              throw Exception('boom');
+            },
+          ),
+        ];
+
+        await controller.generateSuggestions();
+
+        expect(calls, 1);
+        expect(controller.popupController.shouldShow, false);
+      });
+
+      testWidgets(
+        'custom trigger Error propagates instead of being swallowed',
+        (wt) async {
+          final controller = await pumpController(wt, ' >> ');
+          controller.value = TextEditingValue(
+            text: ' >> ',
+            selection: TextSelection.collapsed(offset: 4),
+          );
+          controller.customAutocompleteTriggers = [
+            CustomAutocompleteTrigger(
+              trigger: ' >> ',
+              getSuggestions: (prefix) async =>
+                  throw StateError('programming error'),
+            ),
+          ];
+
+          await expectLater(
+            controller.generateSuggestions(),
+            throwsA(isA<StateError>()),
+          );
+        },
+      );
+    },
+  );
 }
