@@ -8,6 +8,9 @@ lib/src/gutter/code_gutter/render_object.dart 181
 lib/src/code_field/code_controller/text_editing.dart 75
 lib/src/code_field/code_controller/search_analysis.dart 30
 lib/src/code_field/code_controller/lines_spans_keys.dart 35
+lib/src/code_field/code_field/caret_popup.dart 62
+lib/src/code_field/code_field/state.dart 104
+lib/src/code_field/code_field/text_wrap.dart 66
 # mutant-line lib/src/analyzer/dartpad_analyzer.dart 13 1
 # mutant-line lib/src/analyzer/dartpad_analyzer.dart 17 1
 # mutant-line lib/src/analyzer/dartpad_analyzer.dart 48 3
