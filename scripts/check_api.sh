@@ -13,6 +13,14 @@
 # them would make the whole internals public, so the gate pins the summarized
 # surface and tolerates those references, per api_summary's documented
 # opt-out for packages with a curated barrel.
+#
+# The bare `dart run api_summary --check` (no --allow-non-public-types) is NOT
+# the contract: it fails on master by design — public signatures mention 14
+# lib/src types the curated barrel does not export, and exporting them would
+# make the internals public (contradicting the zero-public-API-change split of
+# #188). The accepted definition is this gate with the documented opt-out;
+# CI runs this script (.github/workflows/ci.yml). Clearing the bare strict form
+# is a separate chore, not this gate.
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
