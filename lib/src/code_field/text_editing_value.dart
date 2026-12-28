@@ -280,10 +280,25 @@ extension TextEditingValueExtension on TextEditingValue {
         return EditType.deleteAfterCollapsedSelection;
       }
 
-      if (text.endsWith(oldAfter) &&
-          selection.isCollapsed &&
-          selection.start ==
-              text.length - oldValue.text.length + oldValue.selection.start) {
+      // A backspace before a collapsed caret removes exactly the single
+      // character immediately before it. The previous check only required
+      // the new text to end with [oldAfter] and the caret to sit at the
+      // recomputed offset, which any wholesale replacement of the document
+      // with a shorter text also satisfies — when the caret was at the end,
+      // [oldAfter] is empty, so every shorter text "ends with" it — and a
+      // full-text replacement was misclassified as a one-character backspace.
+      // The controller then kept the old text truncated to the new length
+      // (#198). Require the actual single-character deletion; a genuine
+      // backspace still matches, and anything else falls through to the diff
+      // path, which computes the full replacement correctly.
+      if (selection.isCollapsed &&
+          oldValue.selection.isCollapsed &&
+          oldValue.selection.start > 0 &&
+          text.length == oldValue.text.length - 1 &&
+          text ==
+              oldValue.text.substring(0, oldValue.selection.start - 1) +
+                  oldValue.text.substring(oldValue.selection.start) &&
+          selection.start == oldValue.selection.start - 1) {
         return EditType.backspaceBeforeCollapsedSelection;
       }
 
