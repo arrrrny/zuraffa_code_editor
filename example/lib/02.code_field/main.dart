@@ -26,7 +26,10 @@ class CodeEditor extends StatelessWidget {
       home: Scaffold(
         body: CodeTheme(
           data: CodeThemeData(styles: monokaiSublimeTheme),
-          child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            // The default reEditor renderer needs a bounded height (it
+            // virtualizes); a bare SingleChildScrollView gives it infinity.
             child: CodeField(controller: controller),
           ),
         ),
