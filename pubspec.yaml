@@ -2,7 +2,7 @@ name: zuraffa_code_editor
 description: >-
   A customizable Flutter code field supporting syntax highlighting, code
   folding with visible closing lines, autocompletion and themes.
-version: 8.0.0-dev.70
+version: 8.0.0-dev.72
 repository: https://github.com/arrrrny/zuraffa_code_editor
 homepage: https://zuraffa.com
 issue_tracker: https://github.com/arrrrny/zuraffa_code_editor/issues
@@ -47,7 +47,7 @@ dependencies:
   scrollable_positioned_list: ^0.3.5
   tuple: ^2.0.1
   url_launcher: ^6.3.3
-  zuraffa_ui: ^8.0.0-dev.70
+  zuraffa_ui: ^8.0.0-dev.72
 
 dev_dependencies:
   zuraffa_ci: ^1.5.8
@@ -61,6 +61,10 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+# Fleet dev policy: sibling fleet checkouts resolve
+# not-yet-published constraints locally (dev mode;
+# stripped on publish).
 
 # Fleet dev policy: sibling fleet checkouts resolve
 # not-yet-published constraints locally (dev mode;

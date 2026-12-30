@@ -1,7 +1,7 @@
 name: example
 description: Example
 publish_to: 'none'
-version: 8.0.0-dev.70
+version: 8.0.0-dev.72
 
 environment:
   sdk: '>=3.14.0 <4.0.0'
@@ -16,7 +16,7 @@ dependencies:
   flutter_highlight: ^0.7.0
   highlight: ^0.7.0
   material_ui: ^1.14.0
-  zuraffa_ui: ^8.0.0-dev.70
+  zuraffa_ui: ^8.0.0-dev.72
 
 dev_dependencies:
   flutter_test:
@@ -29,3 +29,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/settings/autoRefactoringSettings.json
+
+# Fleet dev policy: sibling fleet checkouts resolve
+# not-yet-published constraints locally (dev mode;
+# stripped on publish).
