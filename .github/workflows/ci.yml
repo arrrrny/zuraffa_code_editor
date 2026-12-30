@@ -4,6 +4,7 @@ on:
   push:
     branches: [ '**' ]
   pull_request:
+    types: [opened, synchronize, reopened, closed]
     branches: [ '**' ]
   workflow_dispatch:
 
@@ -11,7 +12,7 @@ on:
 # the pipeline is a hard gate on every PR — a stale run only burns CI minutes
 # and makes the checks list lie about what the branch tip would do.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 # The pipeline only ever reads the checkout; the pass/fail shown on the commit
@@ -46,6 +47,7 @@ jobs:
   # overrides ban and the zorphy floor, which this repo is exempt from by
   # construction. manifest-check[app] is green over the whole repo.
   flutter:
+    if: github.event.action != 'closed'
     uses: arrrrny/zuraffa_ci/.github/workflows/reusable-flutter.yml@b104cb46db9ba942a1c5b1728276f7532f0b2d0f
     with:
       manifest-profile: app
@@ -55,6 +57,7 @@ jobs:
   # check, and the coverage upload. The analyze/format/test steps these used
   # to own now live in the reusable `flutter` job above.
   coverage:
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -158,27 +161,3 @@ jobs:
         uses: codecov/codecov-action@ab904c41d6ece82784817410c45d8b8c02684457 # v3
         with:
           file: coverage/lcov.info
-
-  # The 100% mutation gate over `mutation-scope.xml`. Its own job: the sweep
-  # runs the test command once per mutant, so it must not sit in the coverage
-  # job's 30-minute budget. Unchanged from the former dart.yaml `mutation` job.
-  mutation:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-
-    steps:
-      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
-
-      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2
-        with:
-          flutter-version: ${{ env.flutter_version }}
-
-      - name: Install Dependencies
-        run: flutter pub get
-
-      - name: Mutation gate
-        run: >-
-          dart run zuraffa_mutation_gate:zmutation_gate
-          --run mutation-scope.xml
-          --weights mutation-weights.txt
-          --require-cover

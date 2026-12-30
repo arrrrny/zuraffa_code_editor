@@ -1,0 +1,43 @@
+name: mutation
+
+# One daily full-scope sweep with its reports, off the pull-request path.
+on:
+  schedule:
+    - cron: '5 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  mutation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2
+        with:
+          flutter-version: 3.50.1
+
+      - name: Install Dependencies
+        run: flutter pub get
+
+      - name: Mutation gate
+        run: >-
+          dart run zuraffa_mutation_gate:zmutation_gate
+          --run mutation-scope.xml
+          --weights mutation-weights.txt
+          --require-cover
+
+      - name: Upload mutation report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mutation-report
+          path: mutation-out
+          if-no-files-found: ignore
