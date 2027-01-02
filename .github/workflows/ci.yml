@@ -34,12 +34,18 @@ env:
 jobs:
   # The standardized flutter gate (analyze / format / manifest-check /
   # file-length-check / flutter test), supplied by arrrrny/zuraffa_ci
-  # v1.5.7 (b104cb46), pinned to a full commit SHA — the issue's intended
-  # pin, and the revision whose reusable-flutter.yml passes this repo locally.
-  # This pin declares no max-file-lines input, so no file-length cap is wired
-  # through this call (honoring one would flag the repo's file >600 LOC).
-  # master tip f15babd carries a stricter file-length check and is not a
-  # clean pin for this repo either. Callers must not fork this.
+  # 1.5.16 (7e191fb5a670167d04b67c1cce9cdfa77fe5b005 — current master tip,
+  # the same version the pubspec's zuraffa_ci ^1.5.14 resolves), pinned to a
+  # full commit SHA. v1.5.7's b104cb46 is deliberately NOT used: its
+  # reusable workflow declares no max-file-lines input, and its SHA
+  # startup-failed GitHub with zero jobs (cross-repo resolution — run
+  # 51913836351, total jobs: 0). 1.5.16 loads on GitHub and exposes the
+  # max-file-lines input this repo needs.
+  # max-file-lines: 1300 — file-length-check scans lib/ only; this repo's
+  # largest file is lib/src/code_field/code_controller.dart at 1262 LOC.
+  # The ceiling moves from the 600 default to 1300 for that one file and
+  # still caps all 149 lib/ files (verified: --max-lines 1300 -> 0 issues),
+  # so the gate stays active instead of being opted out (0).
   # manifest-profile: app — this repo carries committed dependency_overrides
   # by design (lockstep dev builds, stripped on publish); the engine's
   # ecosystem-flutter profile bans them, while `app` still runs every other
@@ -48,10 +54,11 @@ jobs:
   # construction. manifest-check[app] is green over the whole repo.
   flutter:
     if: github.event.action != 'closed'
-    uses: arrrrny/zuraffa_ci/.github/workflows/reusable-flutter.yml@b104cb46db9ba942a1c5b1728276f7532f0b2d0f
+    uses: arrrrny/zuraffa_ci/.github/workflows/reusable-flutter.yml@7e191fb5a670167d04b67c1cce9cdfa77fe5b005
     with:
       manifest-profile: app
       test-concurrency: 2
+      max-file-lines: 1300
 
   # Repo-specific: the 100% coverage gate with its ratchet, the API golden
   # check, and the coverage upload. The analyze/format/test steps these used
